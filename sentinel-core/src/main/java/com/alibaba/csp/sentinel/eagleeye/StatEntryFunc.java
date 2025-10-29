@@ -18,6 +18,7 @@ package com.alibaba.csp.sentinel.eagleeye;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.atomic.LongAdder;
 
+// StatEntry 函数
 interface StatEntryFunc {
 
     void appendTo(StringBuilder appender, char delimiter);
@@ -41,6 +42,7 @@ interface StatEntryFunc {
     void strArray(String... values);
 }
 
+// FunctionFactory
 enum StatEntryFuncFactory {
     COUNT_SUM {
         @Override
@@ -58,6 +60,7 @@ enum StatEntryFuncFactory {
     abstract StatEntryFunc create();
 }
 
+// StatEntryFunc: Count And Sum
 class StatEntryFuncCountAndSum implements StatEntryFunc {
 
     private LongAdder count = new LongAdder();
@@ -114,7 +117,7 @@ class StatEntryFuncCountAndSum implements StatEntryFunc {
         throw new IllegalStateException("strArray() is unavailable if countAndSum() has been called");
     }
 }
-
+// StatEntryFunc: Min Max
 class StatEntryFuncMinMax implements StatEntryFunc {
 
     private AtomicReference<ValueRef> max = new AtomicReference<ValueRef>(new ValueRef(Long.MIN_VALUE, null));
@@ -192,7 +195,7 @@ class StatEntryFuncMinMax implements StatEntryFunc {
     public void strArray(String... values) {
         throw new IllegalStateException("strArray() is unavailable if minMax() has been called");
     }
-
+    // ValueRef
     private static final class ValueRef {
         final long value;
         final String ref;

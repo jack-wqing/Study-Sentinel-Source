@@ -19,6 +19,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+// EagleEyeLog 守护线程: 清理文件
 class EagleEyeLogDaemon implements Runnable {
 
     private static final long LOG_CHECK_INTERVAL = TimeUnit.SECONDS.toMillis(20);
@@ -54,7 +55,7 @@ class EagleEyeLogDaemon implements Runnable {
             flushAndReload();
         }
     }
-
+    // 清理删除的文件
     private void cleanupFiles() {
         for (EagleEyeAppender watchedAppender : watchedAppenders) {
             try {
@@ -69,7 +70,7 @@ class EagleEyeLogDaemon implements Runnable {
             // quietly
         }
     }
-
+    // 刷新重新加载文件
     private void flushAndReload() {
         for (EagleEyeAppender watchedAppender : watchedAppenders) {
             try {

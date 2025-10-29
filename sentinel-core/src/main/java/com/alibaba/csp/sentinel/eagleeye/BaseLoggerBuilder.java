@@ -15,6 +15,9 @@
  */
 package com.alibaba.csp.sentinel.eagleeye;
 
+/**
+ * 基础的logger path
+ */
 class BaseLoggerBuilder<T extends BaseLoggerBuilder<T>> {
 
     protected final String loggerName;

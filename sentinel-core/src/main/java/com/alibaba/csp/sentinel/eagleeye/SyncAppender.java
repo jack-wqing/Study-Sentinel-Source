@@ -18,6 +18,10 @@ package com.alibaba.csp.sentinel.eagleeye;
 /**
  * @author jifeng
  */
+
+/**
+ * SyncAppender
+ */
 final class SyncAppender extends EagleEyeAppender {
 
     private final EagleEyeAppender delegate;

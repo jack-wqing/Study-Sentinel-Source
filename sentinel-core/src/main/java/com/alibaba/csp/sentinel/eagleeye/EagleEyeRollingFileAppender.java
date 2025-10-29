@@ -25,6 +25,7 @@ import java.nio.channels.FileLock;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+// FileAppender
 class EagleEyeRollingFileAppender extends EagleEyeAppender {
 
     private static final long LOG_FLUSH_INTERVAL = TimeUnit.SECONDS.toMillis(1);
@@ -99,7 +100,7 @@ class EagleEyeRollingFileAppender extends EagleEyeAppender {
             doSelfLog("[ERROR] Fail to create file to write: " + filePath + ", error=" + e.getMessage());
         }
     }
-
+    // Append Log
     @Override
     public void append(String log) {
         BufferedOutputStream bos = this.bos;

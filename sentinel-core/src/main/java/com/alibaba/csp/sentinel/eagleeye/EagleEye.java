@@ -22,12 +22,13 @@ import java.net.URL;
 import java.nio.charset.Charset;
 import java.util.concurrent.TimeUnit;
 
+// 鹰眼: 构造StatLogger
 public final class EagleEye {
-
+    // 类目录
     public static final String CLASS_LOCATION = getEagleEyeLocation();
-
+    // 用户目录
     static final String USER_HOME = locateUserHome();
-
+    // BaseLOg
     static final String BASE_LOG_DIR = locateBaseLogPath();
 
     static final String EAGLEEYE_LOG_DIR = locateEagleEyeLogPath();
@@ -42,7 +43,7 @@ public final class EagleEye {
     static final long MAX_SELF_LOG_FILE_SIZE = 200 * 1024 * 1024;
 
     static EagleEyeAppender selfAppender = createSelfLogger();
-
+    // qps1
     static private TokenBucket exceptionBucket = new TokenBucket(10, TimeUnit.SECONDS.toMillis(10));
 
     static String getEagleEyeLocation() {

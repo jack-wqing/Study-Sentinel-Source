@@ -15,6 +15,7 @@
  */
 package com.alibaba.csp.sentinel.eagleeye;
 
+// Appender
 public abstract class EagleEyeAppender {
 
     public abstract void append(String log);

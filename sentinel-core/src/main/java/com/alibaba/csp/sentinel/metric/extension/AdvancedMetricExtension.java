@@ -27,6 +27,7 @@ import com.alibaba.csp.sentinel.slots.block.BlockException;
  * @author Eric Zhao
  * @since 1.8.0
  */
+// 支持根据细粒度的控制
 public interface AdvancedMetricExtension extends MetricExtension {
 
     /**

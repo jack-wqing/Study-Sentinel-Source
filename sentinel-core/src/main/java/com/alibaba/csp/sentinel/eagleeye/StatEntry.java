@@ -18,6 +18,10 @@ package com.alibaba.csp.sentinel.eagleeye;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * 统计 Entry
+ *  StatLogger keys hash
+ */
 public final class StatEntry {
 
     private final StatLogger statLogger;

@@ -30,6 +30,7 @@ import com.alibaba.csp.sentinel.slots.block.BlockException;
  * @author Carpenter Lee
  * @since 1.6.1
  */
+// 指标统计Metric
 public class MetricEntryCallback implements ProcessorSlotEntryCallback<DefaultNode> {
 
     @Override

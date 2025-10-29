@@ -20,6 +20,7 @@ import com.alibaba.csp.sentinel.eagleeye.StatLogger;
 import com.alibaba.csp.sentinel.log.LogBase;
 import com.alibaba.csp.sentinel.util.StringUtil;
 
+// sentinel-block.log
 public class EagleEyeLogUtil {
 
     public static final String FILE_NAME = "sentinel-block.log";

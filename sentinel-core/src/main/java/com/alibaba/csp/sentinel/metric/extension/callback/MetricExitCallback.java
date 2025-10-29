@@ -31,6 +31,7 @@ import com.alibaba.csp.sentinel.util.TimeUtil;
  * @author Eric Zhao
  * @since 1.6.1
  */
+// Exit Callback
 public class MetricExitCallback implements ProcessorSlotExitCallback {
 
     @Override

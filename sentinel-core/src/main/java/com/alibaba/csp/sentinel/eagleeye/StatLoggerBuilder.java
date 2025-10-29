@@ -20,6 +20,7 @@ import java.util.concurrent.TimeUnit;
 /**
  * @author jifeng
  */
+// StatLoggerBuilder
 public final class StatLoggerBuilder extends BaseLoggerBuilder<StatLoggerBuilder> {
 
     private int intervalSeconds = 60;
@@ -82,12 +83,12 @@ public final class StatLoggerBuilder extends BaseLoggerBuilder<StatLoggerBuilder
             EagleEyeRollingFileAppender rfAppender = new EagleEyeRollingFileAppender(filePath, maxFileSize);
             appender = new SyncAppender(rfAppender);
         }
-
+        // Daemon监控
         EagleEyeLogDaemon.watch(appender);
         return new StatLogger(loggerName, appender, intervalMillis, maxEntryCount,
             entryDelimiter, keyDelimiter, valueDelimiter);
     }
-
+    // 创建监控
     public StatLogger buildSingleton() {
         return StatLogController.createLoggerIfNotExists(this);
     }

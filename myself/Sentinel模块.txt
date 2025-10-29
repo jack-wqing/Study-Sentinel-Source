@@ -1,0 +1,9 @@
+1、Logger以Spi的方式进行引入，默认是JUL日志框架，可以通过提供的扩展包进行扩展支持
+    1、Metric日志
+    2、RecordLog日志
+    3、Cluster client日志 : cluster
+    3、Sentinel block日志 : LogSlot
+
+2、EagleEye包：
+    StatLogger -> StatLoggerBuilder -> Watch
+    支持状态的统计文件

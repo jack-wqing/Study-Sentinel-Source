@@ -26,6 +26,7 @@ import com.alibaba.csp.sentinel.slots.statistic.StatisticSlotCallbackRegistry;
  * @author Carpenter Lee
  * @since 1.6.1
  */
+// Metric Extension: 会掉支持
 public class MetricCallbackInit implements InitFunc {
     @Override
     public void init() throws Exception {

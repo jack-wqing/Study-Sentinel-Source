@@ -81,7 +81,7 @@ public final class StatLogger {
     char getValueDelimiter() {
         return valueDelimiter;
     }
-
+    // 滚动slot
     StatRollingData rolling() {
         do {
             long now = System.currentTimeMillis();

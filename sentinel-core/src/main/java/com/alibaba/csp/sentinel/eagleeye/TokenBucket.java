@@ -17,6 +17,7 @@ package com.alibaba.csp.sentinel.eagleeye;
 
 import java.util.concurrent.atomic.AtomicLong;
 
+// TokenBucket: 一个简单的限流器
 class TokenBucket {
 
     private final long maxTokens;

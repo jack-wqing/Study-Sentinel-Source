@@ -26,6 +26,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 import com.alibaba.csp.sentinel.concurrent.NamedThreadFactory;
 
+// StatLog 控制器
 class StatLogController {
 
     private static final Map<String, StatLogger> statLoggers = new ConcurrentHashMap<String, StatLogger>();
@@ -65,7 +66,7 @@ class StatLogController {
     static Map<String, StatLogger> getAllStatLoggers() {
         return Collections.unmodifiableMap(statLoggers);
     }
-
+    // 滚动日志
     private static void scheduleNextRollingTask(StatLogger statLogger) {
         if (!running.get()) {
             EagleEye.selfLog("[INFO] stopped rolling statLogger[" + statLogger.getLoggerName() + "]");
@@ -114,6 +115,9 @@ class StatLogController {
         }
     }
 
+    /**
+     * 写StatRollingData
+     */
     private static class StatLogWriteTask implements Runnable {
 
         final StatRollingData statRollingData;

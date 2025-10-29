@@ -25,6 +25,7 @@ import java.util.concurrent.locks.ReentrantLock;
 /**
  * @author jifeng
  */
+// 滚动数据: keys values
 final class StatRollingData {
 
     private final StatLogger statLogger;

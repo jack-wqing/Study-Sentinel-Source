@@ -28,6 +28,7 @@ import com.alibaba.csp.sentinel.slots.block.BlockException;
  * @author Carpenter Lee
  * @since 1.6.1
  */
+// 会影响业务线程的执行时间
 public interface MetricExtension {
 
     /**
