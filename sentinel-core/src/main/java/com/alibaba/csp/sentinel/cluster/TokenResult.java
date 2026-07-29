@@ -23,6 +23,7 @@ import java.util.Map;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// Token结果
 public class TokenResult {
 
     private Integer status;

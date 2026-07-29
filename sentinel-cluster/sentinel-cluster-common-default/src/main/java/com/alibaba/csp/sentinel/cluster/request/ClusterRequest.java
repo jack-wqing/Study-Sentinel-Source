@@ -19,6 +19,7 @@ package com.alibaba.csp.sentinel.cluster.request;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 集群请求
 public class ClusterRequest<T> implements Request {
 
     private int id;

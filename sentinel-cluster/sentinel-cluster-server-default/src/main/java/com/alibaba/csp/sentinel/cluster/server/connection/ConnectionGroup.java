@@ -31,6 +31,7 @@ import com.alibaba.csp.sentinel.util.AssertUtil;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 一个命令空间的连接组
 public class ConnectionGroup {
 
     private final String namespace;

@@ -25,6 +25,7 @@ import com.alibaba.csp.sentinel.util.AssertUtil;
  * @author Eric Zhao
  * @since 1.4.1
  */
+// 集群本身的流控： 默认namespace 为 3W
 public final class GlobalRequestLimiter {
 
     private static final Map<String, RequestLimiter> GLOBAL_QPS_LIMITER_MAP = new ConcurrentHashMap<>();

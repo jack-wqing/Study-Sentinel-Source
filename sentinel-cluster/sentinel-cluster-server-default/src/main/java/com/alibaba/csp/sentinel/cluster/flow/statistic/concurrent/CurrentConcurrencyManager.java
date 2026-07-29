@@ -34,6 +34,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  *
  * @author yunfeiyanggzq
  */
+// 规则并发管理
 public final class CurrentConcurrencyManager {
     /**
      * use ConcurrentHashMap to store the nowCalls of rules.

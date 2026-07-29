@@ -22,6 +22,7 @@ import java.net.SocketAddress;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 客户端的一个连接
 public interface Connection extends AutoCloseable {
 
     SocketAddress getLocalAddress();

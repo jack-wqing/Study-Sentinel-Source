@@ -45,6 +45,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  *
  * @author yunfeiyanggzq
  **/
+// 并发过期
 public class RegularExpireStrategy implements ExpireStrategy {
     /**
      * The max number of token deleted each time,

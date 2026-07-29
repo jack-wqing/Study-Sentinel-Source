@@ -34,6 +34,7 @@ import io.netty.channel.ChannelInboundHandlerAdapter;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 控制RPC交互
 public class TokenClientHandler extends ChannelInboundHandlerAdapter {
 
     private final AtomicInteger currentState;
@@ -50,7 +51,7 @@ public class TokenClientHandler extends ChannelInboundHandlerAdapter {
         fireClientPing(ctx);
         RecordLog.info("[TokenClientHandler] Client handler active, remote address: {}", getRemoteAddress(ctx));
     }
-
+    // 更新状态
     @Override
     public void channelRead(ChannelHandlerContext ctx, Object msg) throws Exception {
         if (msg instanceof ClusterResponse) {

@@ -11,6 +11,7 @@ import com.alibaba.csp.sentinel.log.RecordLog;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// Idle 链接检测
 public class ScanIdleConnectionTask implements Runnable {
 
     private final ConnectionPool connectionPool;

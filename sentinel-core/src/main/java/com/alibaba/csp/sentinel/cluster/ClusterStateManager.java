@@ -35,7 +35,7 @@ import com.alibaba.csp.sentinel.util.TimeUtil;
  * @author Eric Zhao
  * @since 1.4.0
  */
-// 集群流控的支持
+// sentinel 集群流控状态管理
 public final class ClusterStateManager {
 
     public static final int CLUSTER_CLIENT = 0;
@@ -206,6 +206,7 @@ public final class ClusterStateManager {
         return lastModified;
     }
 
+    // 集群状态更新
     private static class ClusterStatePropertyListener implements PropertyListener<Integer> {
         @Override
         public synchronized void configLoad(Integer value) {

@@ -21,6 +21,7 @@ import java.util.concurrent.atomic.LongAdder;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// MetricBucket
 public class ClusterMetricBucket {
 
     private final LongAdder[] counters;

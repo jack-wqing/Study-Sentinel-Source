@@ -24,6 +24,7 @@ import com.alibaba.csp.sentinel.util.function.Supplier;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 注册中心提供
 public final class ConfigSupplierRegistry {
 
     /**

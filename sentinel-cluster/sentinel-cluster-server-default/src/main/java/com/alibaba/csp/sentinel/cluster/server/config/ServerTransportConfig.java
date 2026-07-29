@@ -21,6 +21,7 @@ import com.alibaba.csp.sentinel.cluster.ClusterConstants;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// TokenServer 配置
 public class ServerTransportConfig {
 
     public static final int DEFAULT_IDLE_SECONDS = 600;

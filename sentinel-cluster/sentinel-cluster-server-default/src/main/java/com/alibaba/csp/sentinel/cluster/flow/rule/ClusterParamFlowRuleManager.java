@@ -46,6 +46,7 @@ import com.alibaba.csp.sentinel.util.function.Predicate;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 集群参数利用
 public final class ClusterParamFlowRuleManager {
 
     /**

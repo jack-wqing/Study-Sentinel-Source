@@ -33,6 +33,7 @@ import com.alibaba.fastjson.TypeReference;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 命令空间支持
 @CommandMapping(name = "cluster/server/modifyNamespaceSet", desc = "modify server namespace set")
 public class ModifyServerNamespaceSetHandler implements CommandHandler<String> {
 

@@ -26,6 +26,7 @@ import com.alibaba.csp.sentinel.util.AssertUtil;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// CacheMap
 public class ClusterParameterLeapArray<C> extends LeapArray<CacheMap<Object, C>> {
 
     private final int maxCapacity;

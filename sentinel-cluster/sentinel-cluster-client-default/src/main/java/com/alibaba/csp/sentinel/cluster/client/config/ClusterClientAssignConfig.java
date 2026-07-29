@@ -19,6 +19,7 @@ package com.alibaba.csp.sentinel.cluster.client.config;
  * @author Eric Zhao
  * @since 1.4.1
  */
+// Node
 public class ClusterClientAssignConfig {
 
     private String serverHost;

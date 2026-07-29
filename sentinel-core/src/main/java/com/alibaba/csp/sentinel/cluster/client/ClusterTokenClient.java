@@ -24,6 +24,7 @@ import com.alibaba.csp.sentinel.cluster.TokenService;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// ClusterToken Client模式
 public interface ClusterTokenClient extends TokenService {
 
     /**

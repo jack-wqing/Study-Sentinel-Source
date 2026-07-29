@@ -26,8 +26,9 @@ import com.alibaba.csp.sentinel.slots.statistic.base.WindowWrap;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 集群统计LeapArray
 public class ClusterMetricLeapArray extends LeapArray<ClusterMetricBucket> {
-
+    //occupy 支持
     private final LongAdder[] occupyCounter;
     private boolean hasOccupied = false;
 

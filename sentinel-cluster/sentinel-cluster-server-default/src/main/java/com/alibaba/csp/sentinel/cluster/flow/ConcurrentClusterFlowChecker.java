@@ -31,6 +31,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 /**
  * @author yunfeiyanggzq
  */
+// 流控规则并发 并发流控管理
 final public class ConcurrentClusterFlowChecker {
 
     public static double calcGlobalThreshold(FlowRule rule) {

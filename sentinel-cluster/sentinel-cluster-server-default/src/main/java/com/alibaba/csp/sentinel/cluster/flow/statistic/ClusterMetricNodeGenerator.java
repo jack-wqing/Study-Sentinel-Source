@@ -34,6 +34,7 @@ import com.alibaba.csp.sentinel.util.TimeUtil;
  * @author Eric Zhao
  * @since 1.4.1
  */
+//外部查看
 public class ClusterMetricNodeGenerator {
 
     public static Map<String, List<ClusterMetricNode>> generateCurrentNodeMap(String namespace) {

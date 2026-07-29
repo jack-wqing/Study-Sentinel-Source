@@ -19,6 +19,7 @@ package com.alibaba.csp.sentinel.cluster.client.config;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 请求时间
 public class ClusterClientConfig {
 
     private Integer requestTimeout;

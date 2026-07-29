@@ -36,6 +36,7 @@ import io.netty.channel.ChannelInboundHandlerAdapter;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// ServerHandler
 public class TokenServerHandler extends ChannelInboundHandlerAdapter {
 
     private final ConnectionPool globalConnectionPool;

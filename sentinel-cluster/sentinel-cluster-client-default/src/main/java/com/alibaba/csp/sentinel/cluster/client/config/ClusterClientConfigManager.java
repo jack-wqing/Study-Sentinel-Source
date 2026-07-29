@@ -30,6 +30,7 @@ import com.alibaba.csp.sentinel.util.StringUtil;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 客户端配置监听
 public final class ClusterClientConfigManager {
 
     /**

@@ -21,6 +21,7 @@ import java.util.Objects;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 连接描述符
 public class ConnectionDescriptor {
 
     private String address;

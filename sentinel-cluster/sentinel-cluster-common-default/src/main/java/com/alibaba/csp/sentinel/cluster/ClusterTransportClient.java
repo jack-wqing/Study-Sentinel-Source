@@ -24,6 +24,7 @@ import com.alibaba.csp.sentinel.cluster.response.ClusterResponse;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 分布式流控同步客户端
 public interface ClusterTransportClient {
 
     /**

@@ -19,6 +19,7 @@ package com.alibaba.csp.sentinel.cluster.server.config;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 服务端变更监听
 public interface ServerTransportConfigObserver {
 
     /**

@@ -19,6 +19,7 @@ package com.alibaba.csp.sentinel.cluster;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// Cluster Token Status
 public final class TokenResultStatus {
 
     /**

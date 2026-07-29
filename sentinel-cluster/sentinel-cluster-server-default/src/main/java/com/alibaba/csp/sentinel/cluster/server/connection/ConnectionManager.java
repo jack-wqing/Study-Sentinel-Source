@@ -27,6 +27,7 @@ import com.alibaba.csp.sentinel.util.AssertUtil;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 基于 Namespace的连接管理
 public final class ConnectionManager {
 
     /**

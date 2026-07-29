@@ -24,6 +24,7 @@ import io.netty.channel.Channel;
  * @author xuyue
  * @since 1.4.0
  */
+// Netty 客户端连接
 public class NettyConnection implements Connection {
 
     private String remoteIp;

@@ -32,6 +32,7 @@ import java.util.Collection;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 真实的Token 请求服务
 @Spi(isDefault = true)
 public class DefaultTokenService implements TokenService {
 
@@ -48,7 +49,7 @@ public class DefaultTokenService implements TokenService {
 
         return ClusterFlowChecker.acquireClusterToken(rule, acquireCount, prioritized);
     }
-
+    // 参数流控
     @Override
     public TokenResult requestParamToken(Long ruleId, int acquireCount, Collection<Object> params) {
         if (notValidRequest(ruleId, acquireCount) || params == null || params.isEmpty()) {

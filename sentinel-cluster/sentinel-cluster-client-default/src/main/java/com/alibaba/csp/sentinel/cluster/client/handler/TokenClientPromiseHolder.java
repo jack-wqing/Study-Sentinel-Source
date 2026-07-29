@@ -27,6 +27,7 @@ import io.netty.channel.ChannelPromise;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// Promise结果等待
 public final class TokenClientPromiseHolder {
 
     private static final Map<Integer, SimpleEntry<ChannelPromise, ClusterResponse>> PROMISE_MAP = new ConcurrentHashMap<>();

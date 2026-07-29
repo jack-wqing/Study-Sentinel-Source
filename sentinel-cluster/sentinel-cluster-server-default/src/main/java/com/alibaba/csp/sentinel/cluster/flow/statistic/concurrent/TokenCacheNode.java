@@ -26,6 +26,7 @@ import java.util.UUID;
  *
  * @author yunfeiyanggzq
  */
+// 并发控制释放
 public class TokenCacheNode {
     /**
      * the TokenId of the token

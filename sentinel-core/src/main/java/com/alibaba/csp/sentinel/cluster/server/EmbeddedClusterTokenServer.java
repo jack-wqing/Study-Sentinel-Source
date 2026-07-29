@@ -23,5 +23,6 @@ import com.alibaba.csp.sentinel.cluster.TokenService;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 内嵌 集群流控模TokenServer
 public interface EmbeddedClusterTokenServer extends ClusterTokenServer, TokenService {
 }

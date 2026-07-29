@@ -33,6 +33,7 @@ import com.alibaba.csp.sentinel.slots.block.flow.FlowRule;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 集群流控规则， 预占只能一个时间窗口，判断
 final class ClusterFlowChecker {
 
     private static double calcGlobalThreshold(FlowRule rule) {
@@ -54,11 +55,11 @@ final class ClusterFlowChecker {
 
     static TokenResult acquireClusterToken(/*@Valid*/ FlowRule rule, int acquireCount, boolean prioritized) {
         Long id = rule.getClusterConfig().getFlowId();
-
+        // 整体流控
         if (!allowProceed(id)) {
             return new TokenResult(TokenResultStatus.TOO_MANY_REQUEST);
         }
-
+        // 流控id 实时统计
         ClusterMetric metric = ClusterMetricStatistics.getMetric(id);
         if (metric == null) {
             return new TokenResult(TokenResultStatus.FAIL);
@@ -67,7 +68,7 @@ final class ClusterFlowChecker {
         double latestQps = metric.getAvg(ClusterFlowEvent.PASS);
         double globalThreshold = calcGlobalThreshold(rule) * ClusterServerConfigManager.getExceedCount();
         double nextRemaining = globalThreshold - latestQps - acquireCount;
-
+        // 可以通过
         if (nextRemaining >= 0) {
             // TODO: checking logic and metric operation should be separated.
             metric.add(ClusterFlowEvent.PASS, acquireCount);

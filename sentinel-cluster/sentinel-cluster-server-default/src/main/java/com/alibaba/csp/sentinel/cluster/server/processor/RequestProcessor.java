@@ -26,6 +26,7 @@ import com.alibaba.csp.sentinel.cluster.response.ClusterResponse;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 流控类型处理 RPC
 public interface RequestProcessor<T, R> {
 
     /**

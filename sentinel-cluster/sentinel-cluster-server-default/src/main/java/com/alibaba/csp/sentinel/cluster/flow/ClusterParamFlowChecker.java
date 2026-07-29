@@ -32,6 +32,7 @@ import com.alibaba.csp.sentinel.slots.block.flow.param.ParamFlowRule;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 热点参数流控
 public final class ClusterParamFlowChecker {
 
     static boolean allowProceed(long flowId) {
@@ -41,7 +42,7 @@ public final class ClusterParamFlowChecker {
 
     static TokenResult acquireClusterToken(ParamFlowRule rule, int count, Collection<Object> values) {
         Long id = rule.getClusterConfig().getFlowId();
-
+        // 整体判断
         if (!allowProceed(id)) {
             return new TokenResult(TokenResultStatus.TOO_MANY_REQUEST);
         }

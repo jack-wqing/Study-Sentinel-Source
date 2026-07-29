@@ -58,6 +58,7 @@ import io.netty.util.concurrent.GenericFutureListener;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// Netty Cluster
 public class NettyTransportClient implements ClusterTransportClient {
 
     @SuppressWarnings("PMD.ThreadPoolCreationRule")

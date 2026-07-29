@@ -24,6 +24,7 @@ import com.alibaba.csp.sentinel.spi.SpiLoader;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// ClusterToken Client模式
 public final class TokenClientProvider {
 
     private static ClusterTokenClient client = null;

@@ -26,6 +26,7 @@ import com.alibaba.csp.sentinel.log.RecordLog;
  * @author lianglin
  * @since 1.7.0
  */
+// 热点参数流控
 public class ClusterClientStartUpConfig {
 
     private static final String MAX_PARAM_BYTE_SIZE = "csp.sentinel.cluster.max.param.byte.size";

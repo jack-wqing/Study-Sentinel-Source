@@ -32,6 +32,7 @@ import com.alibaba.csp.sentinel.util.AssertUtil;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// Param
 public class ClusterParamMetric {
 
     public static final int DEFAULT_CLUSTER_MAX_CAPACITY = 4000;

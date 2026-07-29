@@ -23,6 +23,7 @@ import com.alibaba.csp.sentinel.spi.SpiLoader;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// TokenServerProvider
 public final class TokenServiceProvider {
 
     private static TokenService service = null;

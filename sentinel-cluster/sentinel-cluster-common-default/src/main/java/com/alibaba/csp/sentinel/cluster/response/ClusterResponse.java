@@ -19,6 +19,7 @@ package com.alibaba.csp.sentinel.cluster.response;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 集群响应
 public class ClusterResponse<T> implements Response {
 
     private int id;

@@ -26,6 +26,7 @@ import java.util.Set;
 /**
  * @author yunfeiyanggzq
  */
+// 集群并发检查收集信息
 public class ClusterConcurrentCheckerLogListener implements Runnable {
     @Override
     public void run() {

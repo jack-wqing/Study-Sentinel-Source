@@ -34,6 +34,7 @@ import com.alibaba.csp.sentinel.util.StringUtil;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// SentinelTokenServer
 public class SentinelDefaultTokenServer implements ClusterTokenServer {
 
     private final boolean embedded;
@@ -120,7 +121,7 @@ public class SentinelDefaultTokenServer implements ClusterTokenServer {
             ConnectionManager.removeConnection(namespace, HostNameUtil.getIp());
         }
     }
-
+    // 是不是嵌入引用
     private void handleEmbeddedStart() {
         String namespace = ConfigSupplierRegistry.getNamespaceSupplier().get();
         if (StringUtil.isNotEmpty(namespace)) {

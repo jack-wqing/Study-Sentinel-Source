@@ -28,6 +28,7 @@ import com.alibaba.csp.sentinel.property.SentinelProperty;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// NamespaceFlowProperty
 class NamespaceFlowProperty<T> {
 
     private final String namespace;

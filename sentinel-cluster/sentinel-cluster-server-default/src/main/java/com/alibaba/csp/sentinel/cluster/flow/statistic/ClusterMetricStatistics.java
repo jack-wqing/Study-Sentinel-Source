@@ -27,6 +27,7 @@ import com.alibaba.csp.sentinel.util.AssertUtil;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 规则的集群统计
 public final class ClusterMetricStatistics {
 
     private static final Map<Long, ClusterMetric> METRIC_MAP = new ConcurrentHashMap<>();

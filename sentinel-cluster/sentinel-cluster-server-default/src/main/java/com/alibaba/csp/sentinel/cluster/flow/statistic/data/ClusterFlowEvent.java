@@ -19,6 +19,7 @@ package com.alibaba.csp.sentinel.cluster.flow.statistic.data;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 集群维度
 public enum ClusterFlowEvent {
 
     /**

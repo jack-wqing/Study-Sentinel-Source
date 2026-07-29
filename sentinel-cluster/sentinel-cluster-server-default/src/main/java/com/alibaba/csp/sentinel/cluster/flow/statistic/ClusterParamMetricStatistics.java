@@ -27,6 +27,7 @@ import com.alibaba.csp.sentinel.util.AssertUtil;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 热点参数
 public final class ClusterParamMetricStatistics {
 
     private static final Map<Long, ClusterParamMetric> METRIC_MAP = new ConcurrentHashMap<>();

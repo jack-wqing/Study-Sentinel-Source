@@ -31,6 +31,7 @@ import com.alibaba.csp.sentinel.init.InitOrder;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 编解码
 @InitOrder(0)
 public class DefaultClusterClientInitFunc implements InitFunc {
 

@@ -43,12 +43,14 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 集群流控规则 是 多命名空间支持的
 public final class ClusterFlowRuleManager {
 
     /**
      * The default cluster flow rule property supplier that creates a new dynamic property
      * for a specific namespace to do rule management manually.
      */
+    // 多个命名空间的规则
     public static final Function<String, SentinelProperty<List<FlowRule>>> DEFAULT_PROPERTY_SUPPLIER =
             new Function<String, SentinelProperty<List<FlowRule>>>() {
                 @Override
@@ -307,6 +309,7 @@ public final class ClusterFlowRuleManager {
      * @param flowId unique flow ID
      * @return connected count
      */
+    // 命令空间的连接数量
     public static int getConnectedCount(long flowId) {
         if (flowId <= 0) {
             return 0;
@@ -358,6 +361,7 @@ public final class ClusterFlowRuleManager {
             }
 
             // Prepare cluster metric from valid flow ID.
+            // 规则统计
             ClusterMetricStatistics.putMetricIfAbsent(flowId,
                     new ClusterMetric(clusterConfig.getSampleCount(), clusterConfig.getWindowIntervalMs()));
         }
@@ -374,6 +378,7 @@ public final class ClusterFlowRuleManager {
         NAMESPACE_FLOW_ID_MAP.put(namespace, flowIdSet);
     }
 
+    // 流控规则监听器
     private static final class FlowRulePropertyListener implements PropertyListener<List<FlowRule>> {
 
         private final String namespace;

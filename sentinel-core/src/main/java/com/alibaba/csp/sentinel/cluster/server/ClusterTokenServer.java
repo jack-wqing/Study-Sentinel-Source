@@ -21,6 +21,7 @@ package com.alibaba.csp.sentinel.cluster.server;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 集群TokenServer
 public interface ClusterTokenServer {
 
     /**

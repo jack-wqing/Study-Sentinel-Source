@@ -25,6 +25,7 @@ import com.alibaba.csp.sentinel.util.AssertUtil;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 集群统计
 public class ClusterMetric {
 
     private final ClusterMetricLeapArray metric;
@@ -76,6 +77,7 @@ public class ClusterMetric {
      *
      * @return time to wait for next bucket (in ms); 0 if cannot occupy next buckets
      */
+    // 服务端默认是能不能一个时间窗口进行满足
     public int tryOccupyNext(ClusterFlowEvent event, int acquireCount, double threshold) {
         double latestQps = getAvg(ClusterFlowEvent.PASS);
         if (!canOccupy(event, acquireCount, latestQps, threshold)) {

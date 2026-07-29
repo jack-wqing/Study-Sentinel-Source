@@ -32,6 +32,7 @@ import com.alibaba.csp.sentinel.log.RecordLog;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// InitFunc
 public class DefaultClusterServerInitFunc implements InitFunc {
 
     @Override

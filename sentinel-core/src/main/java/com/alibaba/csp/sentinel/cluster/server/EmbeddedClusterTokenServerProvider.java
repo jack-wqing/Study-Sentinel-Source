@@ -22,6 +22,7 @@ import com.alibaba.csp.sentinel.spi.SpiLoader;
  * @author Eric Zhao
  * @since 1.4.0
  */
+//SPI EmbeddedClusterTokenServer
 public final class EmbeddedClusterTokenServerProvider {
 
     private static EmbeddedClusterTokenServer server = null;

@@ -48,6 +48,7 @@ import static com.alibaba.csp.sentinel.cluster.server.ServerConstants.*;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// Netty Cluster TokenServer
 public class NettyTransportServer implements ClusterTokenServer {
 
     private static final int DEFAULT_EVENT_LOOP_THREADS = Math.max(1,
@@ -102,6 +103,7 @@ public class NettyTransportServer implements ClusterTokenServer {
         b.bind(port).addListener(new GenericFutureListener<ChannelFuture>() {
             @Override
             public void operationComplete(ChannelFuture future) {
+                // 完成重启
                 if (future.cause() != null) {
                     RecordLog.info("[NettyTransportServer] Token server start failed (port=" + port + "), failedTimes: " + failedTimes.get(),
                         future.cause());

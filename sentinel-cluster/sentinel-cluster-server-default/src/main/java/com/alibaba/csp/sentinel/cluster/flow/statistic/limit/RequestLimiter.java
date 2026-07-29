@@ -26,7 +26,7 @@ import com.alibaba.csp.sentinel.util.AssertUtil;
  * @author Eric Zhao
  * @since 1.4.1
  */
-// 集群限流
+// 集群限流 namespace
 public class RequestLimiter {
 
     private double qpsAllowed;

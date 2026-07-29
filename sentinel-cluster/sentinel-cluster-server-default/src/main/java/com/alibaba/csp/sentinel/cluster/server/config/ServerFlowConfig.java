@@ -21,6 +21,7 @@ import com.alibaba.csp.sentinel.cluster.server.ServerConstants;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 默认的 NAMESPACE 是 default
 public class ServerFlowConfig {
 
     public static final double DEFAULT_EXCEED_COUNT = 1.0d;

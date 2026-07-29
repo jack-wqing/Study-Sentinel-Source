@@ -28,6 +28,7 @@ import com.alibaba.csp.sentinel.cluster.TokenService;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// ClusterToken 内嵌Server的含义是，允许一个服务在启动一个分布式Token服务，接收其它的服务请求
 public class DefaultEmbeddedTokenServer implements EmbeddedClusterTokenServer {
 
     private final TokenService tokenService = TokenServiceProvider.getService();

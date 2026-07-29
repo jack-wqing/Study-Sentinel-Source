@@ -1,0 +1,10 @@
+1、集群模式
+
+ClusterToken:
+    Client模式：生成 ClusterTokenClient， 使用Netty通过配置的机器发送远程请求
+
+    Server模式：内嵌模式
+        一个服务本身在启动一个Sentinel Netty服务，别的服务可以连接当前机器集群判断
+
+
+

@@ -21,6 +21,7 @@ import java.util.Map;
  * @author Eric Zhao
  * @since 1.4.1
  */
+// 集群资源
 public class ClusterMetricNode {
 
     private long timestamp;

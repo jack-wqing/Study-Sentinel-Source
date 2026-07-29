@@ -56,7 +56,9 @@ public final class ClusterServerConfigManager {
     /**
      * Server global flow config.
      */
+    // 可以超出的值
     private static volatile double exceedCount = ServerFlowConfig.DEFAULT_EXCEED_COUNT;
+    // 允许预占比率
     private static volatile double maxOccupyRatio = ServerFlowConfig.DEFAULT_MAX_OCCUPY_RATIO;
     private static volatile int intervalMs = ServerFlowConfig.DEFAULT_INTERVAL_MS;
     private static volatile int sampleCount = ServerFlowConfig.DEFAULT_SAMPLE_COUNT;
@@ -66,6 +68,7 @@ public final class ClusterServerConfigManager {
      * Namespace-specific flow config for token server.
      * Format: (namespace, config).
      */
+    // 每个命名空间 映射的配置
     private static final Map<String, ServerFlowConfig> NAMESPACE_CONF = new ConcurrentHashMap<>();
 
     private static final List<ServerTransportConfigObserver> TRANSPORT_CONFIG_OBSERVERS = new ArrayList<>();
@@ -77,6 +80,7 @@ public final class ClusterServerConfigManager {
     /**
      * Property for cluster server namespace set.
      */
+    // 监控的命名空间
     private static SentinelProperty<Set<String>> namespaceSetProperty = new DynamicSentinelProperty<>();
     /**
      * Property for cluster server global flow control configuration.

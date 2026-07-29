@@ -42,6 +42,8 @@ import com.alibaba.csp.sentinel.util.StringUtil;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 默认的ClusterToken Client
+// 客户端配置
 public class DefaultClusterTokenClient implements ClusterTokenClient {
 
     private ClusterTransportClient transportClient;
@@ -181,7 +183,7 @@ public class DefaultClusterTokenClient implements ClusterTokenClient {
             return new TokenResult(TokenResultStatus.FAIL);
         }
     }
-
+    // Concurrent 还未实现
     @Override
     public TokenResult requestConcurrentToken(String clientAddress, Long ruleId, int acquireCount) {
         return null;

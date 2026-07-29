@@ -36,6 +36,7 @@ import io.netty.channel.Channel;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 记录客户端的链接
 public class ConnectionPool {
 
     @SuppressWarnings("PMD.ThreadPoolCreationRule")
