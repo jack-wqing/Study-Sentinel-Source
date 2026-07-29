@@ -23,6 +23,7 @@ import java.util.Objects;
  * @author youji.zj
  * @author Eric Zhao
  */
+// 规则基本信息：id, resource,
 public abstract class AbstractRule implements Rule {
 
     /**
@@ -44,11 +45,13 @@ public abstract class AbstractRule implements Rule {
      * For authority rules, multiple origin name can be separated with comma (',').
      * </p>
      */
+    // 默认default
     private String limitApp;
 
     /**
      * Whether to match resource names according to regular rules
      */
+    // 正则资源
     private boolean regex;
 
     public Long getId() {

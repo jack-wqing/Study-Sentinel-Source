@@ -1,0 +1,22 @@
+
+1. EntryType 为什么需要这个？
+   EntryType.IN：进入当前服务的入口流量
+   EntryType.OUT:当前服务调用其它服务出口流量
+
+2. ResourceType 是什么?
+   Sentinel资源的区分：COMMON(0), COMMON_WEB(1), COMMON_RPC(2), COMMON_API_GATEWAY(3)
+
+3. prioritized 为什么还有优先级？
+    对于不同来源进行区分优先级（VIP, SVIP）
+
+4. Entry: 一次资源访问的入口对象（Resource Entry）,代表某个请求/调用进入Sentinel保护链的一次完整生命周期
+   AsyncEntry：异步Entry当前断开了child链，但是parent没有断，原因是NodeSelectorSlot(调用树)需要维护节点调用关系
+
+
+5. Context: 是一次调用链的上下文容器，作用是把一次请求的调用来源、入口节点、当前Entry链关系串起来
+    一个Context 对应一个 EntranceNode
+
+6. EntranceNode,  DefaultNode, ClusterNode, StatisticNode(Origin)
+
+
+

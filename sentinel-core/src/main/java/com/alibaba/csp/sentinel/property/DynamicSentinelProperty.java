@@ -20,6 +20,7 @@ import com.alibaba.csp.sentinel.log.RecordLog;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArraySet;
 
+// 动态规则必须设置监听器
 public class DynamicSentinelProperty<T> implements SentinelProperty<T> {
 
     protected Set<PropertyListener<T>> listeners = new CopyOnWriteArraySet<>();

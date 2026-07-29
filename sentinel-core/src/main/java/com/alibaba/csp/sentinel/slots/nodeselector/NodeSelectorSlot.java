@@ -124,6 +124,7 @@ import java.util.Map;
  * @see EntranceNode
  * @see ContextUtil
  */
+// 调用树构建: 不同的Context 不同的资源是否维护DefaultNode
 @Spi(isSingleton = false, order = Constants.ORDER_NODE_SELECTOR_SLOT)
 public class NodeSelectorSlot extends AbstractLinkedProcessorSlot<Object> {
 
@@ -131,6 +132,7 @@ public class NodeSelectorSlot extends AbstractLinkedProcessorSlot<Object> {
      * {@link DefaultNode}s of the same resource in different context.
      */
     private volatile Map<String, DefaultNode> map = new HashMap<String, DefaultNode>(10);
+
 
     @Override
     public void entry(Context context, ResourceWrapper resourceWrapper, Object obj, int count, boolean prioritized, Object... args)
@@ -153,6 +155,7 @@ public class NodeSelectorSlot extends AbstractLinkedProcessorSlot<Object> {
          * The answer is all {@link DefaultNode}s with same resource name share one
          * {@link ClusterNode}. See {@link ClusterBuilderSlot} for detail.
          */
+        // Context 作为key, 不同的资源是分开记录
         DefaultNode node = map.get(context.getName());
         if (node == null) {
             synchronized (this) {
@@ -164,12 +167,13 @@ public class NodeSelectorSlot extends AbstractLinkedProcessorSlot<Object> {
                     cacheMap.put(context.getName(), node);
                     map = cacheMap;
                     // Build invocation tree
+                    // 连接都父节点，异步线程也保持着父连接
                     ((DefaultNode) context.getLastNode()).addChild(node);
                 }
 
             }
         }
-
+        // 相同的上下文，只有一个DefaultNode，在NodeSelectionSlot
         context.setCurNode(node);
         fireEntry(context, resourceWrapper, node, count, prioritized, args);
     }

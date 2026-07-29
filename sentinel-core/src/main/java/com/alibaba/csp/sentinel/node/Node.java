@@ -30,6 +30,7 @@ import com.alibaba.csp.sentinel.util.function.Predicate;
  * @author leyou
  * @author Eric Zhao
  */
+// Node是"统计的数据存储在哪里" 保持资源的实时统计, 长期存在
 public interface Node extends OccupySupport, DebugSupport {
 
     /**

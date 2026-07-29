@@ -20,6 +20,7 @@ import com.alibaba.csp.sentinel.slots.block.BlockException;
 /***
  * @author youji.zj
  */
+// 降级错误
 public class DegradeException extends BlockException {
 
     public DegradeException(String ruleLimitApp) {

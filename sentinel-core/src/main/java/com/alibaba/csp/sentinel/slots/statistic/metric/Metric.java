@@ -27,6 +27,7 @@ import com.alibaba.csp.sentinel.util.function.Predicate;
  * @author jialiang.linjl
  * @author Eric Zhao
  */
+// 一个受保护资源的调用量
 public interface Metric extends DebugSupport {
 
     /**

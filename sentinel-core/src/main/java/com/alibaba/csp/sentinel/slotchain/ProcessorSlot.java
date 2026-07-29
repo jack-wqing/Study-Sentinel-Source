@@ -25,6 +25,7 @@ import com.alibaba.csp.sentinel.context.Context;
  * @author leyou(lihao)
  * @author Eric Zhao
  */
+// 处理插槽
 public interface ProcessorSlot<T> {
 
     /**
@@ -52,6 +53,7 @@ public interface ProcessorSlot<T> {
      * @param args            parameters of the original call
      * @throws Throwable blocked exception or unexpected error
      */
+    // 当前处理完成
     void fireEntry(Context context, ResourceWrapper resourceWrapper, Object obj, int count, boolean prioritized,
                    Object... args) throws Throwable;
 
@@ -73,5 +75,6 @@ public interface ProcessorSlot<T> {
      * @param count           tokens needed
      * @param args            parameters of the original call
      */
+    // 退出处理完成
     void fireExit(Context context, ResourceWrapper resourceWrapper, int count, Object... args);
 }

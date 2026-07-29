@@ -26,6 +26,7 @@ import java.util.regex.Pattern;
  * @author quguai
  * @date 2023/10/9 20:35
  */
+// 规则管理器
 public class RuleManager<R> {
 
     private Map<String, List<R>> originalRules = new HashMap<>();

@@ -32,6 +32,7 @@ import static com.alibaba.csp.sentinel.slots.block.RuleConstant.DEGRADE_GRADE_EX
  * @author Eric Zhao
  * @since 1.8.0
  */
+// 自己维护错误数
 public class ExceptionCircuitBreaker extends AbstractCircuitBreaker {
 
     private final int strategy;

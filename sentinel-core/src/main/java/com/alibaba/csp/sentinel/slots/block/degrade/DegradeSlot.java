@@ -34,6 +34,7 @@ import com.alibaba.csp.sentinel.spi.Spi;
  * @author Carpenter Lee
  * @author Eric Zhao
  */
+// 降级规则
 @Spi(order = Constants.ORDER_DEGRADE_SLOT)
 public class DegradeSlot extends AbstractLinkedProcessorSlot<DefaultNode> {
 

@@ -19,6 +19,7 @@ package com.alibaba.csp.sentinel.node;
  * @author Eric Zhao
  * @since 1.5.0
  */
+// 预占支持 主要匀速排队（RateLimiterController）有关
 public interface OccupySupport {
 
     /**
@@ -37,6 +38,7 @@ public interface OccupySupport {
      * @return time should sleep. Time >= {@code occupyTimeout} in {@link OccupyTimeoutProperty} means
      * occupy fail, in this case, the request should be rejected immediately.
      */
+    // 强占是否能耐成功
     long tryOccupyNext(long currentTime, int acquireCount, double threshold);
 
     /**

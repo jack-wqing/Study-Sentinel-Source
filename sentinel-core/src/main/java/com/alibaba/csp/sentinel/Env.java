@@ -27,12 +27,14 @@ import com.alibaba.csp.sentinel.init.InitExecutor;
  *
  * @author jialiang.linjl
  */
+// Sentinel 环境管理类 sph为单利
 public class Env {
 
     public static final Sph sph = new CtSph();
 
     static {
         // If init fails, the process will exit.
+        // 框架只带了一个 StatisticSlot的进入退出回调的加入
         InitExecutor.doInit();
     }
 

@@ -31,6 +31,7 @@ import com.alibaba.csp.sentinel.spi.Spi;
  * @author leyou
  * @author Eric Zhao
  */
+// 授权规则：根据来源(Origin)进行黑白名单控制 抛出Authority异常
 @Spi(order = Constants.ORDER_AUTHORITY_SLOT)
 public class AuthoritySlot extends AbstractLinkedProcessorSlot<DefaultNode> {
 

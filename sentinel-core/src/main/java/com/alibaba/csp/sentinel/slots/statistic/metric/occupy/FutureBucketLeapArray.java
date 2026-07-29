@@ -25,6 +25,7 @@ import com.alibaba.csp.sentinel.slots.statistic.data.MetricBucket;
  * @author jialiang.linjl
  * @since 1.5.0
  */
+// 记录是未来时间的桶
 public class FutureBucketLeapArray extends LeapArray<MetricBucket> {
 
     public FutureBucketLeapArray(int sampleCount, int intervalInMs) {
@@ -44,7 +45,7 @@ public class FutureBucketLeapArray extends LeapArray<MetricBucket> {
         w.value().reset();
         return w;
     }
-
+    // 这个判断的是不是未来窗口 当前时间小于窗口开始时间才是未来窗口
     @Override
     public boolean isWindowDeprecated(long time, WindowWrap<MetricBucket> windowWrap) {
         // Tricky: will only calculate for future.

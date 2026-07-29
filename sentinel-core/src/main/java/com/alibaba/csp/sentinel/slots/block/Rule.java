@@ -20,6 +20,7 @@ package com.alibaba.csp.sentinel.slots.block;
  *
  * @author youji.zj
  */
+// 资源规则
 public interface Rule {
 
     /**

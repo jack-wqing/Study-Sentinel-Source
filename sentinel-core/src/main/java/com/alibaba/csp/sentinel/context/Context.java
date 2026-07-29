@@ -54,6 +54,7 @@ import com.alibaba.csp.sentinel.slots.nodeselector.NodeSelectorSlot;
  * @see ContextUtil
  * @see NodeSelectorSlot
  */
+// 一次调用的上下文信息
 public class Context {
 
     /**

@@ -26,6 +26,7 @@ import com.alibaba.csp.sentinel.slots.clusterbuilder.ClusterBuilderSlot;
  * @author jialiang.linjl
  * @author CarpenterLee
  */
+// 每秒多少个桶 默认 2
 public class SampleCountProperty {
 
     /**
@@ -55,6 +56,7 @@ public class SampleCountProperty {
      *
      * @param newSampleCount New sample count to set. This value must be divisor of 1000.
      */
+    // 重置Cluster节点
     public static void updateSampleCount(int newSampleCount) {
         if (newSampleCount != SAMPLE_COUNT) {
             SAMPLE_COUNT = newSampleCount;

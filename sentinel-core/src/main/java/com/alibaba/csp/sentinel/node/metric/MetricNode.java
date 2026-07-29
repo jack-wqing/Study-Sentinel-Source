@@ -26,6 +26,7 @@ import java.time.format.DateTimeFormatter;
  * @author jialiang.linjl
  * @author Carpenter Lee
  */
+// 给定的时间说的统计数据
 public class MetricNode {
 
     private String resource;

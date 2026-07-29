@@ -27,7 +27,7 @@ import com.alibaba.csp.sentinel.spi.SpiLoader;
  * @author Carpenter Lee
  * @since 1.6.1
  */
-// SPI MetricExtension
+// MetricExtension
 public class MetricExtensionProvider {
     private static List<MetricExtension> metricExtensions = new ArrayList<>();
 

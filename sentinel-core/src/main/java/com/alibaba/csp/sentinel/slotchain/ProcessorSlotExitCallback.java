@@ -23,6 +23,7 @@ import com.alibaba.csp.sentinel.context.Context;
  * @author Eric Zhao
  * @since 0.2.0
  */
+// StatisticSlot 退出回调
 public interface ProcessorSlotExitCallback {
 
     void onExit(Context context, ResourceWrapper resourceWrapper, int count, Object... args);

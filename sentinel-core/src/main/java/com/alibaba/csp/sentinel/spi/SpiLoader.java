@@ -70,18 +70,22 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * @see com.alibaba.csp.sentinel.spi.Spi
  * @see java.util.ServiceLoader
  */
+// Java SPI
 public final class SpiLoader<S> {
 
     // Default path for the folder of Provider configuration file
     private static final String SPI_FILE_PREFIX = "META-INF/services/";
 
     // Cache the SpiLoader instances, key: classname of Service, value: SpiLoader instance
+    // 全类名
     private static final ConcurrentHashMap<String, SpiLoader> SPI_LOADER_MAP = new ConcurrentHashMap<>();
 
     // Cache the classes of Provider
+    // 未排序
     private final List<Class<? extends S>> classList = Collections.synchronizedList(new ArrayList<Class<? extends S>>());
 
     // Cache the sorted classes of Provider
+    // 排序
     private final List<Class<? extends S>> sortedClassList = Collections.synchronizedList(new ArrayList<Class<? extends S>>());
 
     /**
@@ -89,6 +93,7 @@ public final class SpiLoader<S> {
      * Note: aliasName is the value of {@link Spi} when the Provider class has {@link Spi} annotation and value is not empty,
      * otherwise use classname of the Provider.
      */
+    // spi(alias) - provider
     private final ConcurrentHashMap<String, Class<? extends S>> classMap = new ConcurrentHashMap<>();
 
     // Cache the singleton instance of Provider, key: classname of Provider, value: Provider instance

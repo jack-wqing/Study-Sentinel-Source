@@ -28,6 +28,7 @@ import com.alibaba.csp.sentinel.util.AssertUtil;
  * @author Eric Zhao
  * @since 1.8.0
  */
+// 断路器状态 Observer
 public class EventObserverRegistry {
 
     private final Map<String, CircuitBreakerStateChangeObserver> stateChangeObserverMap = new HashMap<>();

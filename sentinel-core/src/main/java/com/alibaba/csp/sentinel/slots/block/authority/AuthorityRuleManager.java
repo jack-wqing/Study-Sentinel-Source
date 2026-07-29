@@ -38,6 +38,7 @@ import com.alibaba.csp.sentinel.property.SentinelProperty;
  * @author jialiang.linjl
  * @author Eric Zhao
  */
+// 记录所有资源的规则
 public final class AuthorityRuleManager {
 
     private static volatile RuleManager<AuthorityRule> authorityRules = new RuleManager<>();
@@ -119,6 +120,7 @@ public final class AuthorityRuleManager {
                 String identity = rule.getResource();
                 List<AuthorityRule> ruleSet = newRuleMap.get(identity);
                 // putIfAbsent
+                // 一个资源只有一个授权规则
                 if (ruleSet == null) {
                     ruleSet = new ArrayList<>();
                     ruleSet.add(rule);

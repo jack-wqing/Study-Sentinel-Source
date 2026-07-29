@@ -29,6 +29,7 @@ import com.alibaba.csp.sentinel.slots.clusterbuilder.ClusterBuilderSlot;
  * @author Carpenter Lee
  * @author Eric Zhao
  */
+// 默认的间隔：默认总窗口为1s
 public class IntervalProperty {
 
     /**

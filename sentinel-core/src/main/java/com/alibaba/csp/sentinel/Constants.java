@@ -32,8 +32,9 @@ import com.alibaba.csp.sentinel.util.VersionUtil;
 public final class Constants {
 
     public static final String SENTINEL_VERSION = VersionUtil.getVersion("1.8.9");
-
+    // MAX CONTEXT = 2000
     public final static int MAX_CONTEXT_NAME_SIZE = 2000;
+    // Max Slot = 6000
     public final static int MAX_SLOT_CHAIN_SIZE = 6000;
 
     public final static String ROOT_ID = "machine-root";
@@ -63,6 +64,7 @@ public final class Constants {
     /**
      * Global statistic node for inbound traffic. Usually used for {@code SystemRule} checking.
      */
+    // 全局流量统计
     public final static ClusterNode ENTRY_NODE = new ClusterNode(TOTAL_IN_RESOURCE_NAME, ResourceTypeConstants.COMMON);
 
     /**

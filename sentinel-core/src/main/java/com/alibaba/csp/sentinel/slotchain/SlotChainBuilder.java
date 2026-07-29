@@ -22,6 +22,7 @@ package com.alibaba.csp.sentinel.slotchain;
  * @author leyou
  * @author Eric Zhao
  */
+// SlotChainBuilder 支持扩展
 public interface SlotChainBuilder {
 
     /**

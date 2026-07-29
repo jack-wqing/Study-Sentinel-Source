@@ -35,6 +35,7 @@ import com.alibaba.csp.sentinel.slots.block.AbstractRule;
  * @author Carpenter Lee
  * @see SystemRuleManager
  */
+// 系统保护规则
 public class SystemRule extends AbstractRule {
 
     /**

@@ -21,6 +21,7 @@ package com.alibaba.csp.sentinel.slots.block;
  *
  * @author youji.zj
  */
+// 流控规则
 public abstract class BlockException extends Exception {
 
     private static final int MAX_SEARCH_DEPTH = 10;

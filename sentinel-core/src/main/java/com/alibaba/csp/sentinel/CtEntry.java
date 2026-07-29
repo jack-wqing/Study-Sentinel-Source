@@ -32,6 +32,8 @@ import com.alibaba.csp.sentinel.util.function.BiConsumer;
  * @author jialiang.linjl
  * @author Eric Zhao
  */
+// Context Tree Entry
+// 在同一个Context 多次访问，生成 Entry链表
 class CtEntry extends Entry {
 
     protected Entry parent = null;
@@ -108,6 +110,7 @@ class CtEntry extends Entry {
                     resourceWrapper.getName());
                 throw new ErrorEntryFreeException(errorMessage);
             } else {
+                // 执行 Chain 回调
                 // Go through the onExit hook of all slots.
                 if (chain != null) {
                     chain.exit(context, resourceWrapper, count, args);
@@ -122,6 +125,7 @@ class CtEntry extends Entry {
                 }
                 if (parent == null) {
                     // Default context (auto entered) will be exited automatically.
+                    // 如果是默认Context 需要退出
                     if (ContextUtil.isDefaultContext(context)) {
                         ContextUtil.exit();
                     }

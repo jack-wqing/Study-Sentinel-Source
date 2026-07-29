@@ -20,10 +20,11 @@ import com.alibaba.csp.sentinel.ResourceTypeConstants;
 
 /**
  * Common string resource wrapper.
- *
+ *C
  * @author qinan.qn
  * @author jialiang.linjl
  */
+// String
 public class StringResourceWrapper extends ResourceWrapper {
 
     public StringResourceWrapper(String name, EntryType e) {

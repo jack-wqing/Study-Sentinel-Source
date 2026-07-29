@@ -35,8 +35,10 @@ import com.alibaba.csp.sentinel.slotchain.ProcessorSlotExitCallback;
  * @author Eric Zhao
  * @since 0.2.0
  */
+
 public final class StatisticSlotCallbackRegistry {
 
+    // 进入退出回调
     private static final Map<String, ProcessorSlotEntryCallback<DefaultNode>> entryCallbackMap
         = new ConcurrentHashMap<String, ProcessorSlotEntryCallback<DefaultNode>>();
 

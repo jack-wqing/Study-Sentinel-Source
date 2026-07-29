@@ -42,6 +42,7 @@ import com.alibaba.csp.sentinel.util.AssertUtil;
  * @author qinan.qn
  * @author jialiang.linjl
  */
+// 一个Resource 一个Cluster, 保持Origin 区分统计
 public class ClusterNode extends StatisticNode {
 
     private final String name;

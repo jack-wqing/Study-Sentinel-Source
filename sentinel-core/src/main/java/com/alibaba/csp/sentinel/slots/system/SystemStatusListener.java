@@ -28,6 +28,7 @@ import com.sun.management.OperatingSystemMXBean;
 /**
  * @author jialiang.linjl
  */
+// 扫描系统状态
 public class SystemStatusListener implements Runnable {
 
     volatile double currentLoad = -1;
@@ -83,7 +84,7 @@ public class SystemStatusListener implements Runnable {
             RecordLog.warn("[SystemStatusListener] Failed to get system metrics from JMX", e);
         }
     }
-
+    // 日志记录
     private void writeSystemStatusLog() {
         StringBuilder sb = new StringBuilder();
         sb.append("Load exceeds the threshold: ");

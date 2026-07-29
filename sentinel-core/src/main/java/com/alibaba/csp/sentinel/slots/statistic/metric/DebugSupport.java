@@ -19,6 +19,7 @@ package com.alibaba.csp.sentinel.slots.statistic.metric;
  * @author Eric Zhao
  * @since 1.5.0
  */
+// debug
 public interface DebugSupport {
 
     /**

@@ -28,8 +28,7 @@ import com.alibaba.csp.sentinel.spi.Spi;
  * A {@link com.alibaba.csp.sentinel.slotchain.ProcessorSlot} that is response for logging block exceptions
  * to provide concrete logs for troubleshooting.
  */
-// Statistic 之后的Slot
-// 进行状态统计日志
+// 阻塞时提供日志支持： 使用EagleEye
 @Spi(order = Constants.ORDER_LOG_SLOT)
 public class LogSlot extends AbstractLinkedProcessorSlot<DefaultNode> {
 

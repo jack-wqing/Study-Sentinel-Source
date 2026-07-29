@@ -40,6 +40,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author Eric Zhao
  * @since 2.0.0
  */
+// 全局默认的断路器规则： 资源名等于*
 public final class DefaultCircuitBreakerRuleManager {
 
     public static final String DEFAULT_KEY = "*";

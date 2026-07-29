@@ -20,6 +20,7 @@ package com.alibaba.csp.sentinel.slotchain;
  *
  * @author qinan.qn
  */
+// SlotChain
 public abstract class ProcessorSlotChain extends AbstractLinkedProcessorSlot<Object> {
 
     /**

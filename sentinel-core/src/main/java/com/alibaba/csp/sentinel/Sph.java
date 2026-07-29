@@ -28,6 +28,7 @@ import com.alibaba.csp.sentinel.slots.system.SystemRule;
  * @author leyou
  * @author Eric Zhao
  */
+// Sentinel的规则检查的统一入口
 public interface Sph extends SphResourceTypeSupport {
 
     /**
@@ -174,6 +175,7 @@ public interface Sph extends SphResourceTypeSupport {
      * @throws BlockException if the block criteria is met
      * @since 1.4.0
      */
+    // 具有优先级操作
     Entry entryWithPriority(String name, EntryType trafficType, int batchCount, boolean prioritized)
         throws BlockException;
 

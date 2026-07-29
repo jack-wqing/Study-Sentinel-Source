@@ -40,16 +40,16 @@ import com.alibaba.csp.sentinel.slots.block.Rule;
  * @author Eric Zhao
  * @see Sph
  */
+// CtSph=Context Tree Sph
 public class CtSph implements Sph {
 
     private static final Object[] OBJECTS0 = new Object[0];
 
     /**
-     * Same resource({@link ResourceWrapper#equals(Object)}) will share the same
-     * {@link ProcessorSlotChain}, no matter in which {@link Context}.
+     * Same resource({@link ResourceWrapper#equals(Object)}) will share the same {@link ProcessorSlotChain}, no matter in which {@link Context}.
      */
-    private static volatile Map<ResourceWrapper, ProcessorSlotChain> chainMap
-        = new HashMap<ResourceWrapper, ProcessorSlotChain>();
+    // 一个资源 -> ProcessSlotChain; 不考虑Context
+    private static volatile Map<ResourceWrapper, ProcessorSlotChain> chainMap = new HashMap<ResourceWrapper, ProcessorSlotChain>();
 
     private static final Object LOCK = new Object();
 
@@ -64,6 +64,7 @@ public class CtSph implements Sph {
     private AsyncEntry asyncEntryWithPriorityInternal(ResourceWrapper resourceWrapper, int count, boolean prioritized,
                                                       Object... args) throws BlockException {
         Context context = ContextUtil.getContext();
+        // Context数量限制
         if (context instanceof NullContext) {
             // The {@link NullContext} indicates that the amount of context has exceeded the threshold,
             // so here init the entry only. No rule checking will be done.
@@ -90,9 +91,11 @@ public class CtSph implements Sph {
         try {
             chain.entry(context, resourceWrapper, null, count, prioritized, args);
             // Initiate the async context only when the entry successfully passed the slot chain.
+            // 通过了之后创建异步Context
             asyncEntry.initAsyncContext();
             // The asynchronous call may take time in background, and current context should not be hanged on it.
             // So we need to remove current async entry from current context.
+            // 删除当前实体
             asyncEntry.cleanCurrentEntryInLocal();
         } catch (BlockException e1) {
             // When blocked, the async entry will be exited on current context.
@@ -147,6 +150,7 @@ public class CtSph implements Sph {
         try {
             chain.entry(context, resourceWrapper, null, count, prioritized, args);
         } catch (BlockException e1) {
+            // 异常已经退出了
             e.exit(count, args);
             throw e1;
         } catch (Throwable e1) {
@@ -245,6 +249,7 @@ public class CtSph implements Sph {
     /**
      * This class is used for skip context name checking.
      */
+    // 内部使用
     private final static class InternalContextUtil extends ContextUtil {
         static Context internalEnter(String name) {
             return trueEnter(name, "");

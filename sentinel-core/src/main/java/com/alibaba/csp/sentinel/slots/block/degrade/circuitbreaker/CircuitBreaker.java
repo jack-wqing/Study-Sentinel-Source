@@ -24,6 +24,7 @@ import com.alibaba.csp.sentinel.slots.block.degrade.DegradeRule;
  *
  * @author Eric Zhao
  */
+// 断路器
 public interface CircuitBreaker {
 
     /**
@@ -54,11 +55,13 @@ public interface CircuitBreaker {
      *
      * @param context context of current invocation
      */
+    // 完成回调
     void onRequestComplete(Context context);
 
     /**
      * Circuit breaker state.
      */
+    // 状态机
     enum State {
         /**
          * In {@code OPEN} state, all requests will be rejected until the next recovery time point.

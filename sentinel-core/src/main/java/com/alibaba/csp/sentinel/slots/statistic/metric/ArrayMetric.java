@@ -33,6 +33,7 @@ import com.alibaba.csp.sentinel.util.function.Predicate;
  * @author jialiang.linjl
  * @author Eric Zhao
  */
+// 内部使用统计类
 public class ArrayMetric implements Metric {
 
     private final LeapArray<MetricBucket> data;

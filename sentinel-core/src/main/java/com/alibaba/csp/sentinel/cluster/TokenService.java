@@ -23,6 +23,7 @@ import java.util.Collection;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 集群流控服务接口
 public interface TokenService {
 
     /**

@@ -22,6 +22,7 @@ import com.alibaba.csp.sentinel.slots.system.SystemRule;
  * @author Eric Zhao
  * @since 1.7.0
  */
+// 资源类型支持
 public interface SphResourceTypeSupport {
 
     /**

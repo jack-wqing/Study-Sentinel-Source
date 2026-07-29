@@ -24,6 +24,7 @@ import com.alibaba.csp.sentinel.Constants;
  *
  * @author qinan.qn
  */
+// NULL
 public class NullContext extends Context {
 
     public NullContext() {

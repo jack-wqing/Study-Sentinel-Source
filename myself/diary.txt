@@ -1,0 +1,66 @@
+整体视角：
+    资源：Sentinel操作的都是资源
+    流量（IN/OUT）：Sentinel对流量控制
+    源优先级：流量优先级
+
+Resource 是“保护什么”，Entry 是“一次访问”，Node 是“统计数据存在哪里”。
+
+---------------------------------------------------------------------------------------------------
+Semaphore(Sph)
+
+SphU（异常模式） = Sph + Unchecked  // tyc+catch模式
+SphO（波尔模式） = Sph + Boolean
+
+---------------------------------------------------------------------------------------------------
+
+Sentinel: 面向分布式架构的流量控制组件，以流量为切入点，支持：限流、流量整形、熔断降级、系统负载保护
+
+流量控制（Flow Control）：基于QPS和并发线程数的流量控制，支持直接拒绝、冷启动(Warm Up)和均速排队三种模式
+熔断降级（Circuit Breaking）: 基于慢调用比例和异常比例的熔断策略，支持自动恢复探测(Half-Open)
+系统自适应保护：根据系统负载（入口QPS、线程数、CPU、RT）自动进行流量控制，防止雪崩
+实时监控：基于滑动窗口算法的实时指标采集，毫秒级统计数据，支持Dashboard可视化
+设计理念：责任链模式，每个资源请求依次通过一系列处理槽（ProcessSlot）,每个槽负责不同的功能，通过SPI机制实现可插拔扩展
+
+分层理念：
+    用户API层：SphU.entry("resource")
+    核心调度层: CtSph（Entry创建 + Context管理）
+    ProcessorSlotChain（责任链）：NodeSelectorSlot(调用树构建)->ClusterBuilderSlot(集群节点构建)->LogSlot(日志记录)->StatisticSlot(实时统计)->
+                                AuthoritySlot(授权控制)->SystemSlot(系统保护)->ParamFlowSlot(热点参数流控)->FlowSlot(流控控制)->CircuitBreakSlot(熔断器)->DegradeSlot(降级)
+
+    统计数据层: LeapArray（滑动窗口）WindowWrap->MetricBucket Node(DefaultNode/ClusterNode)
+    规则管理层：SystemRuleManager, FlowRuleManager, DegradeRuleManager
+
+    扩展生态：sentinel-adapter, sentinel-transport, sentinel-extension, sentinel-dashboard, sentinel-cluster
+
+--------------------------------------------------------------------------------------------------------------------
+
+SPI机制：SpiLoader（/META-INF/services）
+
+
+全局控制类：
+    Env: 1、生成单例Sph sph = CtSph
+         2、Spi加载执行初始化
+
+-----------------------------------
+数据记录： EntranceNode - DefaultNode - ClusterNode - StatisticNode
+流量：Entry CtEntry AsyncCtEntry
+资源：ResourceWrapper
+
+
+滑动窗口原理：LeapArray(环形数组)
+    数据结构：LeapArray<MetricBucket> -> WindowWrap<MetricBucket>->MetricBucket(pass/block/success/rt/exception)
+
+流控：grade, strategy, controlBehavior
+
+降级：RT, Error
+
+
+
+
+
+
+
+
+
+
+

@@ -68,6 +68,8 @@ import com.alibaba.csp.sentinel.slots.system.SystemRule;
  * @author Eric Zhao
  * @see SphO
  */
+// Sph + U = try Unchecked
+// 异常模式
 public class SphU {
 
     private static final Object[] OBJECTS0 = new Object[0];
@@ -215,6 +217,7 @@ public class SphU {
      * @throws BlockException if the block criteria is met (e.g. metric exceeded the threshold of any rules)
      * @since 0.2.0
      */
+    // 表示异步嗲用
     public static AsyncEntry asyncEntry(String name) throws BlockException {
         return Env.sph.asyncEntry(name, EntryType.OUT, 1, OBJECTS0);
     }

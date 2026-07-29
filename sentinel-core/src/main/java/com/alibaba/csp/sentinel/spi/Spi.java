@@ -23,6 +23,7 @@ import java.lang.annotation.*;
  * @see SpiLoader
  * @author cdfive
  */
+// SPI 支持
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.TYPE})
 @Documented

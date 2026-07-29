@@ -23,6 +23,7 @@ import com.alibaba.csp.sentinel.slots.block.RuleConstant;
  *
  * @author youji.zj
  */
+// 授权规则
 public class AuthorityRule extends AbstractRule {
 
     /**

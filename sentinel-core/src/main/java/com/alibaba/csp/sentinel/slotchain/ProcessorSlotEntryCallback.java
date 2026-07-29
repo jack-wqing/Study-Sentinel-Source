@@ -24,6 +24,7 @@ import com.alibaba.csp.sentinel.slots.block.BlockException;
  * @author Eric Zhao
  * @since 0.2.0
  */
+// StatisticSlot
 public interface ProcessorSlotEntryCallback<T> {
 
     void onPass(Context context, ResourceWrapper resourceWrapper, T param, int count, Object... args) throws Exception;

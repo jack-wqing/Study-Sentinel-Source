@@ -27,6 +27,7 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.TYPE})
 @Documented
+// 初始化的排序顺序
 public @interface InitOrder {
 
     int LOWEST_PRECEDENCE = Integer.MAX_VALUE;

@@ -25,6 +25,7 @@ import java.util.concurrent.atomic.LongAdder;
  * @author jialiang.linjl
  * @author Eric Zhao
  */
+// 代表一段时间内的统计：Counters数组每一项代表 MetricEvent的依赖指标类型，比如pass, block, threadCount
 public class MetricBucket {
 
     private final LongAdder[] counters;
@@ -50,6 +51,7 @@ public class MetricBucket {
     }
 
     private void initMinRt() {
+        // 初始默认值为5s
         this.minRt = SentinelConfig.statisticMaxRt();
     }
 

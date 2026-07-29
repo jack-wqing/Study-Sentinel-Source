@@ -36,6 +36,7 @@ import com.alibaba.csp.sentinel.slots.nodeselector.NodeSelectorSlot;
  * @see ContextUtil#enter(String, String)
  * @see NodeSelectorSlot
  */
+// 进入节点：相同的Context一个
 public class EntranceNode extends DefaultNode {
 
     public EntranceNode(ResourceWrapper id, ClusterNode clusterNode) {

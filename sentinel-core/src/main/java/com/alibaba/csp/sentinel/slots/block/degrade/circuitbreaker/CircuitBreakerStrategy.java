@@ -19,6 +19,7 @@ package com.alibaba.csp.sentinel.slots.block.degrade.circuitbreaker;
  * @author Eric Zhao
  * @since 1.8.0
  */
+// RT , Error Ratio, Error Count
 public enum CircuitBreakerStrategy {
 
     /**

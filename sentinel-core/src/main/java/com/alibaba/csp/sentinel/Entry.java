@@ -51,6 +51,7 @@ import com.alibaba.csp.sentinel.context.Context;
  * @see Context
  * @see ContextUtil
  */
+// 代表一次资源访问的入口对象，保存当前调用信息和管理生命周期
 public abstract class Entry implements AutoCloseable {
 
     protected static final Object[] OBJECTS0 = new Object[0];
@@ -93,6 +94,7 @@ public abstract class Entry implements AutoCloseable {
      * Do not need to carry count or args parameter, initialization does
      * @throws ErrorEntryFreeException if entry in current context does not match current entry
      */
+    //  完成当前的一次访问
     public void exit() throws ErrorEntryFreeException {
         exit(count, args);
     }
@@ -135,6 +137,7 @@ public abstract class Entry implements AutoCloseable {
      *
      * @return
      */
+    // Parent Entry
     public abstract Node getLastNode();
 
     public long getCreateTimestamp() {
@@ -197,6 +200,7 @@ public abstract class Entry implements AutoCloseable {
      * @param handler handler function on the invocation terminates
      * @since 1.8.0
      */
+    // Terminate回调
     public abstract void whenTerminate(BiConsumer<Context, Entry> handler);
     
 }

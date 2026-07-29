@@ -21,6 +21,7 @@ import com.alibaba.csp.sentinel.slots.block.degrade.DegradeRule;
  * @author Eric Zhao
  * @since 1.8.0
  */
+// Observer
 public interface CircuitBreakerStateChangeObserver {
 
     /**

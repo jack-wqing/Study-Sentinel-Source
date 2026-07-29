@@ -27,6 +27,7 @@ import com.alibaba.csp.sentinel.util.MethodUtil;
  *
  * @author qinan.qn
  */
+// Method Resource
 public class MethodResourceWrapper extends ResourceWrapper {
 
     private final transient Method method;

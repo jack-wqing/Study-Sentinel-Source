@@ -32,6 +32,7 @@ import java.util.List;
  * @author qinan.qn
  * @author leyou
  */
+// 也是使用SPI加载ProcessSlot
 @Spi(isDefault = true)
 public class DefaultSlotChainBuilder implements SlotChainBuilder {
 

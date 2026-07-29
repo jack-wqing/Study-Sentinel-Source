@@ -25,6 +25,7 @@ import com.alibaba.csp.sentinel.util.AssertUtil;
  * @author jialiang.linjl
  * @author Eric Zhao
  */
+// ResourceWrapper: 名+方向+类型 决定一个资源
 public abstract class ResourceWrapper {
 
     protected final String name;

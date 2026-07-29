@@ -21,6 +21,7 @@ package com.alibaba.csp.sentinel;
  * @author jialiang.linjl
  * @author Yanming Zhou
  */
+// 资源方向，入口还是出口流量
 public enum EntryType {
     /**
      * Inbound traffic

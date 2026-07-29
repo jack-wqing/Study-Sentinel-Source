@@ -23,6 +23,7 @@ import com.alibaba.csp.sentinel.slots.block.BlockException;
  * @author youji.zj
  * @author Eric Zhao
  */
+// 授权规则
 public class AuthorityException extends BlockException {
 
     public AuthorityException(String ruleLimitApp) {

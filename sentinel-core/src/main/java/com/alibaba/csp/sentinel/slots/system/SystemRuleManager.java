@@ -83,11 +83,11 @@ public final class SystemRuleManager {
     private static volatile boolean maxThreadIsSet = false;
 
     private static AtomicBoolean checkSystemStatus = new AtomicBoolean(false);
-
+    // 系统状态
     private static SystemStatusListener statusListener = null;
     private final static SystemPropertyListener listener = new SystemPropertyListener();
     private static SentinelProperty<List<SystemRule>> currentProperty = new DynamicSentinelProperty<List<SystemRule>>();
-
+    // 系统状态定时扫描
     @SuppressWarnings("PMD.ThreadPoolCreationRule")
     private final static ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1,
         new NamedThreadFactory("sentinel-system-status-record-task", true));
@@ -180,6 +180,7 @@ public final class SystemRuleManager {
         return maxThread;
     }
 
+    // 系统配置属性
     static class SystemPropertyListener extends SimplePropertyListener<List<SystemRule>> {
 
         @Override

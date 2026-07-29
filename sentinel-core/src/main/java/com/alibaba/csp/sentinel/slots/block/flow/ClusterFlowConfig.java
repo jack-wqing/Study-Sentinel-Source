@@ -26,6 +26,7 @@ import java.util.Objects;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 集群流控
 public class ClusterFlowConfig {
 
     /**
@@ -36,6 +37,7 @@ public class ClusterFlowConfig {
     /**
      * Threshold type (average by local value or global value).
      */
+    // 阈值是平局值还是总值
     private int thresholdType = ClusterRuleConstant.FLOW_THRESHOLD_AVG_LOCAL;
     private boolean fallbackToLocalWhenFail = true;
 

@@ -18,6 +18,7 @@ package com.alibaba.csp.sentinel.slots.statistic;
 /**
  * @author Eric Zhao
  */
+// 指标类型
 public enum MetricEvent {
 
     /**

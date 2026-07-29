@@ -53,7 +53,7 @@ public class AsyncEntryDemo {
     private void anotherAsync() {
         try {
             final AsyncEntry entry = SphU.asyncEntry("test-another-async");
-
+            // 必须使用ContextUtil.runOnContext进行组合
             CompletableFuture.runAsync(() -> {
                 ContextUtil.runOnContext(entry.getAsyncContext(), () -> {
                     try {

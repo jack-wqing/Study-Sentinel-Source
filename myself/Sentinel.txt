@@ -1,0 +1,72 @@
+sentinel-core包：
+
+    Sentinel大概流程是：
+       使用：
+           ContextUtil.enter
+           SpU/SpO->SpH
+       链路
+           Entry表示每个资源 -> Context表示一次调用的上下文(Node的Tree)->各个slot通过rule和Node的统计信息进行检查处理
+    --------------------------------------------------------------------------------------------------------------------
+
+    基本原理，所有的资源都对应一个资源名称和一个Entry, 每个Entry可以通过对主流框架的适配自动创建，通过API或者注解， 每个Entry对应一系列功能的插槽(slot chain)
+
+    NodeSelectorSlot:负责收集资源路径，并将这些资源的调用路径，以树状结果存储起来，用于根据路径来限流
+        Context.name=DefaultNode
+
+
+    ClusterBuilderSlot: 则用于存储资源的统计信息以及调用者信息：如资源的RT,QPS,thread count,这些资源将用于多维度限流，降级的依赖
+       ClusterNode:
+       OriginNode:
+
+    LogSlot:记录日志
+
+    StatisticSlot:记录统计用于不同维度的runtime指标信息
+        ClusterNode: 对一个资源的总的统计信息
+        Origin node: 对于一个资源不同的Origin的调用信息
+        DefaultNode: 特定的上下文中一个资源的统计信息
+        ENTRY_NODE：最后所有Entrances的统计系统限流
+
+    AuthoritySlot:根据配置黑名单和调用来源限制
+       黑名单设置
+
+    SystemSlot:通过系统的状态，控制总的流量入口
+       定时任务实时监测系统
+
+    FlowSlot:则用于根据预设的限流规则以及前面slot统计信息，来进行流量控制
+       grade: QPS/ThreadCount
+       strategy:基于调用链的策略：Direct,Relate,Chain
+       ControlBehavior:超出控制行为: Default,warmup,rate limiter, warmup+rate limiter
+
+
+    DegradeSlot:根据统计规则来做熔断降级
+        grade: RT,EXCEPTION_RATIO,EXCEPTION_COUNT
+
+
+
+    Node的概念：
+        DefaultNode：不同的资源和不同额Context都对应一个DefaultNode
+        ClusterNode: 一个资源的所有统计
+            OriginCountMap:统计不用的origin的统计
+        EntranceNode:相同的Context将具有相同的EntranceNode
+
+    Context概念：DefaultNode ROOT，有一个全局的Root
+        新建的Node都在这个Root下面
+        当前调用的上下文：如果不显示调用创建，就会使用默认的DefaultContext
+            ROOT
+                Context.EntranceNode
+                CurEntry
+                Node
+                origin
+
+
+Sentinel-annotation-aspectj：
+      支持SentinelResource的切面包
+
+Sentinel-spring-webmvc-adapter：
+      支持SpringMVC的环境
+
+自己实现的sentinel-spring-boot-starter启动器原理：
+
+属性的动态更新原理：
+
+

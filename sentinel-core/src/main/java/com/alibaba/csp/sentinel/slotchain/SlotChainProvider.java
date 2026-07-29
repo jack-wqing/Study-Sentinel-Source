@@ -25,6 +25,7 @@ import com.alibaba.csp.sentinel.spi.SpiLoader;
  * @author Eric Zhao
  * @since 0.2.0
  */
+// SlotChainProvider
 public final class SlotChainProvider {
 
     private static volatile SlotChainBuilder slotChainBuilder = null;
@@ -42,7 +43,7 @@ public final class SlotChainProvider {
 
         // Resolve the slot chain builder SPI.
         slotChainBuilder = SpiLoader.of(SlotChainBuilder.class).loadFirstInstanceOrDefault();
-
+        // 默认DefaultSlotChainBuilder
         if (slotChainBuilder == null) {
             // Should not go through here.
             RecordLog.warn("[SlotChainProvider] Wrong state when resolving slot chain builder, using default");

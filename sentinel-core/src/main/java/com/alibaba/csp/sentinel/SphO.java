@@ -66,6 +66,8 @@ import com.alibaba.csp.sentinel.slots.system.SystemRuleManager;
  * @author Eric Zhao
  * @see SphU
  */
+// Sph + Boolean 布尔模式
+// entry 和 exit必须成对
 public class SphO {
 
     private static final Object[] OBJECTS0 = new Object[0];
@@ -121,6 +123,7 @@ public class SphO {
      *               only inbound traffic could be blocked by {@link SystemRule}
      * @return true if no rule's threshold is exceeded, otherwise return false.
      */
+    // EntryType
     public static boolean entry(Method method, EntryType type) {
         return entry(method, type, 1, OBJECTS0);
     }
@@ -211,7 +214,7 @@ public class SphO {
         }
         return true;
     }
-
+    // 退出是 CuEntry.exit的退出
     public static void exit(int count, Object... args) {
         ContextUtil.getContext().getCurEntry().exit(count, args);
     }

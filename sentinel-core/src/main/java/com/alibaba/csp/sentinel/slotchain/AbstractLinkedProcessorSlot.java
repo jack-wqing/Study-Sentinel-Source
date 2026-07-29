@@ -21,6 +21,7 @@ import com.alibaba.csp.sentinel.context.Context;
  * @author qinan.qn
  * @author jialiang.linjl
  */
+// 列表
 public abstract class AbstractLinkedProcessorSlot<T> implements ProcessorSlot<T> {
 
     private AbstractLinkedProcessorSlot<?> next = null;

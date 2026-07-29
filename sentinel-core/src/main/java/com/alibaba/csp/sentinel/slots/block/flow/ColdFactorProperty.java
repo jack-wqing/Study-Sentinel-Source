@@ -20,6 +20,7 @@ import com.alibaba.csp.sentinel.config.SentinelConfig;
 /**
  * @author jialiang.linjl
  */
+// 冷因子
 class ColdFactorProperty {
 
     public static volatile int coldFactor = SentinelConfig.coldFactor();

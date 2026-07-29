@@ -162,6 +162,7 @@ public final class DegradeRuleManager {
      * @param rule a valid circuit breaking rule
      * @return new circuit breaker based on provided rule; null if rule is invalid or unsupported type
      */
+    // 从降级规则创建断路器
     private static CircuitBreaker newCircuitBreakerFrom(/*@Valid*/ DegradeRule rule) {
         switch (rule.getGrade()) {
             case RuleConstant.DEGRADE_GRADE_RT:

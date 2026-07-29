@@ -61,17 +61,20 @@ import com.alibaba.csp.sentinel.slots.block.flow.TrafficShapingController;
  *
  * @author jialiang.linjl
  */
+// 令牌桶 + 冷启动曲线； 冷区，预热区，稳定
 public class WarmUpController implements TrafficShapingController {
-
+    // QPS
     protected double count;
+    // 冷因子
     private int coldFactor;
+    // 整体预热的token
     protected int warningToken = 0;
     private int maxToken;
     protected double slope;
 
     protected AtomicLong storedTokens = new AtomicLong(0);
     protected AtomicLong lastFilledTime = new AtomicLong(0);
-
+    // 默认是3
     public WarmUpController(double count, int warmUpPeriodInSec, int coldFactor) {
         construct(count, warmUpPeriodInSec, coldFactor);
     }
@@ -92,10 +95,13 @@ public class WarmUpController implements TrafficShapingController {
 
         // thresholdPermits = 0.5 * warmupPeriod / stableInterval.
         // warningToken = 100;
+        // 冷 到 稳定 预热token
+        // 这个预热期间的整体qps量
         warningToken = (int)(warmUpPeriodInSec * count) / (coldFactor - 1);
         // / maxPermits = thresholdPermits + 2 * warmupPeriod /
         // (stableInterval + coldInterval)
         // maxToken = 200
+        // 最冷桶里的token最多多少
         maxToken = warningToken + (int)(2 * warmUpPeriodInSec * count / (1.0 + coldFactor));
 
         // slope
@@ -124,11 +130,13 @@ public class WarmUpController implements TrafficShapingController {
             long aboveToken = restToken - warningToken;
             // 消耗的速度要比warning快，但是要比慢
             // current interval = restToken*slope+1/count
+            // 预留的Token越多，qps越低
             double warningQps = Math.nextUp(1.0 / (aboveToken * slope + 1.0 / count));
             if (passQps + acquireCount <= warningQps) {
                 return true;
             }
         } else {
+            // 热区直接判断最大Qps
             if (passQps + acquireCount <= count) {
                 return true;
             }
@@ -137,6 +145,7 @@ public class WarmUpController implements TrafficShapingController {
         return false;
     }
 
+    // 减少token
     protected void syncToken(long passQps) {
         long currentTime = TimeUtil.currentTimeMillis();
         currentTime = currentTime - currentTime % 1000;
@@ -167,6 +176,8 @@ public class WarmUpController implements TrafficShapingController {
         if (oldValue < warningToken) {
             newValue = (long)(oldValue + (currentTime - lastFilledTime.get()) * count / 1000);
         } else if (oldValue > warningToken) {
+            // qps与token成反比，不能增加，负责qps一致限制低； 当qps大于 冷区，流量高不能增加增加token限制qps
+            // qps 大于 冷启动流量
             if (passQps < (int)count / coldFactor) {
                 newValue = (long)(oldValue + (currentTime - lastFilledTime.get()) * count / 1000);
             }

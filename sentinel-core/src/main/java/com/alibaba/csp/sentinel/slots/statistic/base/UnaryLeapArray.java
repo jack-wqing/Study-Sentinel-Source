@@ -20,6 +20,7 @@ import java.util.concurrent.atomic.LongAdder;
 /**
  * @author Eric Zhao
  */
+// 集群限流可以用到
 public class UnaryLeapArray extends LeapArray<LongAdder> {
 
     public UnaryLeapArray(int sampleCount, int intervalInMs) {

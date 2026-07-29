@@ -42,6 +42,7 @@ import com.alibaba.csp.sentinel.slots.nodeselector.NodeSelectorSlot;
  * @author leyou(lihao)
  * @author Eric Zhao
  */
+// Context 创建工具类; 一个Context 对应一个EntranceNode
 public class ContextUtil {
 
     /**
@@ -52,6 +53,7 @@ public class ContextUtil {
     /**
      * Holds all {@link EntranceNode}. Each {@link EntranceNode} is associated with a distinct context name.
      */
+    // ContextName -> EntranceNode
     private static volatile Map<String, DefaultNode> contextNameNodeMap = new HashMap<>();
 
     private static final ReentrantLock LOCK = new ReentrantLock();
@@ -61,8 +63,9 @@ public class ContextUtil {
         // Cache the entrance node for default context.
         initDefaultContext();
     }
-
+    // 默认Trance 和 默认上下文
     private static void initDefaultContext() {
+        // sentinel_default_context
         String defaultContextName = Constants.CONTEXT_DEFAULT_NAME;
         EntranceNode node = new EntranceNode(new StringResourceWrapper(defaultContextName, EntryType.IN), null);
         Constants.ROOT.addChild(node);
@@ -109,6 +112,7 @@ public class ContextUtil {
      *               invoker/consumer separately.
      * @return The invocation context of the current thread
      */
+    // 不同的Context将在NodeSelectorSlot分开统计， origin 和 resource 将在ClusterBuilderSlot 分开统计
     public static Context enter(String name, String origin) {
         if (Constants.CONTEXT_DEFAULT_NAME.equals(name)) {
             throw new ContextNameDefineException(
@@ -137,6 +141,7 @@ public class ContextUtil {
                             } else {
                                 node = new EntranceNode(new StringResourceWrapper(name, EntryType.IN), null);
                                 // Add entrance node.
+                                // 都在根下面
                                 Constants.ROOT.addChild(node);
 
                                 Map<String, DefaultNode> newMap = new HashMap<>(contextNameNodeMap.size() + 1);
@@ -270,6 +275,7 @@ public class ContextUtil {
      * @param f       lambda to run within the context
      * @since 0.2.0
      */
+    // 主要使用在异步场景中
     public static void runOnContext(Context context, Runnable f) {
         Context curContext = replaceContext(context);
         try {

@@ -24,6 +24,7 @@ import com.alibaba.csp.sentinel.util.TimeUtil;
  * @author jialiang.linjl
  * @since 1.4.0
  */
+// 预热：限制的时花费的时间
 public class WarmUpRateLimiterController extends WarmUpController {
 
     private final int timeoutInMs;

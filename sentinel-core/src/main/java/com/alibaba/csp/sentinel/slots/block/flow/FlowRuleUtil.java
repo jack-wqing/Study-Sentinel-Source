@@ -35,6 +35,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 配置的流控规则处理
 public final class FlowRuleUtil {
 
     /**

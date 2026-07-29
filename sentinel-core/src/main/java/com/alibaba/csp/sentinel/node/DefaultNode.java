@@ -38,6 +38,7 @@ import com.alibaba.csp.sentinel.slots.nodeselector.NodeSelectorSlot;
  * @author qinan.qn
  * @see NodeSelectorSlot
  */
+// 一个Context 的中的Resource 及时一个DefaultNode记录； 相同Context多次调用 会是一颗树
 public class DefaultNode extends StatisticNode {
 
     /**

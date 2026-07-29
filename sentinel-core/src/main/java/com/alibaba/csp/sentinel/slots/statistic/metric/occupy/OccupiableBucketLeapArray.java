@@ -26,6 +26,7 @@ import com.alibaba.csp.sentinel.slots.statistic.data.MetricBucket;
  * @author jialiang.linjl
  * @since 1.5.0
  */
+// OccupiableBucket
 public class OccupiableBucketLeapArray extends LeapArray<MetricBucket> {
 
     private final FutureBucketLeapArray borrowArray;
@@ -35,7 +36,7 @@ public class OccupiableBucketLeapArray extends LeapArray<MetricBucket> {
         super(sampleCount, intervalInMs);
         this.borrowArray = new FutureBucketLeapArray(sampleCount, intervalInMs);
     }
-
+    // 新建桶，需要把未来桶算上
     @Override
     public MetricBucket newEmptyBucket(long time) {
         MetricBucket newBucket = new MetricBucket();
@@ -47,7 +48,7 @@ public class OccupiableBucketLeapArray extends LeapArray<MetricBucket> {
 
         return newBucket;
     }
-
+    // 重置未来窗口
     @Override
     protected WindowWrap<MetricBucket> resetWindowTo(WindowWrap<MetricBucket> w, long time) {
         // Update the start time and reset value.
@@ -74,7 +75,7 @@ public class OccupiableBucketLeapArray extends LeapArray<MetricBucket> {
         }
         return currentWaiting;
     }
-
+    // 未来请求只有 pass数量
     @Override
     public void addWaiting(long time, int acquireCount) {
         WindowWrap<MetricBucket> window = borrowArray.currentWindow(time);

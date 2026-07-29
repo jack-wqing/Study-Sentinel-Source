@@ -70,6 +70,7 @@ public abstract class AbstractCircuitBreaker implements CircuitBreaker {
         if (currentState.get() == State.CLOSED) {
             return true;
         }
+        // 打开状态； Half只有OPEN结束时到Half-OPEN
         if (currentState.get() == State.OPEN) {
             // For half-open state we allow a request for probing.
             return retryTimeoutArrived() && fromOpenToHalfOpen(context);
@@ -105,6 +106,7 @@ public abstract class AbstractCircuitBreaker implements CircuitBreaker {
         if (currentState.compareAndSet(State.OPEN, State.HALF_OPEN)) {
             notifyObservers(State.OPEN, State.HALF_OPEN, null);
             Entry entry = context.getCurEntry();
+            // 监听完成事件 如果报异常再次打开
             entry.whenTerminate(new BiConsumer<Context, Entry>() {
                 @Override
                 public void accept(Context context, Entry entry) {

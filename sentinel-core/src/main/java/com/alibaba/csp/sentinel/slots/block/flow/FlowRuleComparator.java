@@ -24,6 +24,7 @@ import com.alibaba.csp.sentinel.slots.block.RuleConstant;
  *
  * @author jialiang.linjl
  */
+// 精确(origin)->default-集群
 public class FlowRuleComparator implements Comparator<FlowRule> {
 
     @Override

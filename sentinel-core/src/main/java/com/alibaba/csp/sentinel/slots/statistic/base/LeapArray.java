@@ -38,6 +38,7 @@ import com.alibaba.csp.sentinel.util.TimeUtil;
  * @author Eric Zhao
  * @author Carpenter Lee
  */
+// 跳跃数组表示的滑动窗口： sampleCount
 public abstract class LeapArray<T> {
 
     protected int windowLengthInMs;
@@ -95,6 +96,7 @@ public abstract class LeapArray<T> {
      * @param windowWrap current bucket
      * @return new clean bucket at given start time
      */
+    // 重置当前桶
     protected abstract WindowWrap<T> resetWindowTo(WindowWrap<T> windowWrap, long startTime);
 
     private int calculateTimeIdx(/*@Valid*/ long timeMillis) {
@@ -117,9 +119,10 @@ public abstract class LeapArray<T> {
         if (timeMillis < 0) {
             return null;
         }
-
+        // 1.计算当前时间在环形数组中的索引
         int idx = calculateTimeIdx(timeMillis);
         // Calculate current bucket start time.
+        // 2.计算当前桶开始时间
         long windowStart = calculateWindowStart(timeMillis);
 
         /*
@@ -131,6 +134,7 @@ public abstract class LeapArray<T> {
          */
         while (true) {
             WindowWrap<T> old = array.get(idx);
+            // 1.桶不存在，进行常见，CAS设置值
             if (old == null) {
                 /*
                  *     B0       B1      B2    NULL      B4
@@ -152,6 +156,7 @@ public abstract class LeapArray<T> {
                     // Contention failed, the thread will yield its time slice to wait for bucket available.
                     Thread.yield();
                 }
+                // 就是当前桶，直接返回
             } else if (windowStart == old.windowStart()) {
                 /*
                  *     B0       B1      B2     B3      B4
@@ -165,6 +170,7 @@ public abstract class LeapArray<T> {
                  * that means the time is within the bucket, so directly return the bucket.
                  */
                 return old;
+                // 桶已过期
             } else if (windowStart > old.windowStart()) {
                 /*
                  *   (old)
@@ -196,6 +202,7 @@ public abstract class LeapArray<T> {
                 }
             } else if (windowStart < old.windowStart()) {
                 // Should not go through here, as the provided time is already behind.
+                // 情况 4: 时钟回退（不应发生）
                 return new WindowWrap<T>(windowLengthInMs, windowStart, newEmptyBucket(timeMillis));
             }
         }
@@ -207,6 +214,7 @@ public abstract class LeapArray<T> {
      * @param timeMillis a valid timestamp in milliseconds
      * @return the previous bucket item before provided timestamp
      */
+    // 非过期的前一个桶
     public WindowWrap<T> getPreviousWindow(long timeMillis) {
         if (timeMillis < 0) {
             return null;

@@ -68,6 +68,7 @@ public class FlowRule extends AbstractRule {
     /**
      * Reference resource in flow control with relevant resource or context.
      */
+    // 关联
     private String refResource;
 
     /**

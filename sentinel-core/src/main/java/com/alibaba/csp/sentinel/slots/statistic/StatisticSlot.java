@@ -48,6 +48,7 @@ import com.alibaba.csp.sentinel.slots.block.BlockException;
  * @author jialiang.linjl
  * @author Eric Zhao
  */
+// resource统计，Origin-Resource统计 Context+Resource统计，
 @Spi(order = Constants.ORDER_STATISTIC_SLOT)
 public class StatisticSlot extends AbstractLinkedProcessorSlot<DefaultNode> {
 
@@ -61,13 +62,13 @@ public class StatisticSlot extends AbstractLinkedProcessorSlot<DefaultNode> {
             // Request passed, add thread count and pass count.
             node.increaseThreadNum();
             node.addPassRequest(count);
-
+            // Origin记录
             if (context.getCurEntry().getOriginNode() != null) {
                 // Add count for origin node.
                 context.getCurEntry().getOriginNode().increaseThreadNum();
                 context.getCurEntry().getOriginNode().addPassRequest(count);
             }
-
+            // 全局流量统计
             if (resourceWrapper.getEntryType() == EntryType.IN) {
                 // Add count for global inbound entry node for global statistics.
                 Constants.ENTRY_NODE.increaseThreadNum();
@@ -151,7 +152,7 @@ public class StatisticSlot extends AbstractLinkedProcessorSlot<DefaultNode> {
         // fix bug https://github.com/alibaba/Sentinel/issues/2374
         fireExit(context, resourceWrapper, count, args);
     }
-
+    // 完成时间，异常Qps
     private void recordCompleteFor(Node node, int batchCount, long rt, Throwable error) {
         if (node == null) {
             return;

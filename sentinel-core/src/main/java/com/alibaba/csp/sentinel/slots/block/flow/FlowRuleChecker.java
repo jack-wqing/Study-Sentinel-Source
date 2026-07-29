@@ -40,7 +40,7 @@ import com.alibaba.csp.sentinel.util.function.Function;
  * @author Eric Zhao
  */
 public class FlowRuleChecker {
-
+    // 遍历检查
     public void checkFlow(Function<String, Collection<FlowRule>> ruleProvider, ResourceWrapper resource,
                           Context context, DefaultNode node, int count, boolean prioritized) throws BlockException {
         if (ruleProvider == null || resource == null) {
@@ -75,6 +75,7 @@ public class FlowRuleChecker {
         return passLocalCheck(rule, context, node, acquireCount, prioritized);
     }
 
+    // 本地检查
     private static boolean passLocalCheck(FlowRule rule, Context context, DefaultNode node, int acquireCount,
                                           boolean prioritized) {
         Node selectedNode = selectNodeByRequesterAndStrategy(rule, context, node);
@@ -92,11 +93,11 @@ public class FlowRuleChecker {
         if (StringUtil.isEmpty(refResource)) {
             return null;
         }
-
+        // 关联资源的所有不区分Context 不区分，源
         if (strategy == RuleConstant.STRATEGY_RELATE) {
             return ClusterBuilderSlot.getClusterNode(refResource);
         }
-
+        // 如果是链路流控：是当前DefaultNode
         if (strategy == RuleConstant.STRATEGY_CHAIN) {
             if (!refResource.equals(context.getName())) {
                 return null;
@@ -112,18 +113,19 @@ public class FlowRuleChecker {
         return !RuleConstant.LIMIT_APP_DEFAULT.equals(origin) && !RuleConstant.LIMIT_APP_OTHER.equals(origin);
     }
 
+    // 流控策略：有Origin使用Origin的统计，Default使用所有的资源全部统计，负责选择other
     static Node selectNodeByRequesterAndStrategy(/*@NonNull*/ FlowRule rule, Context context, DefaultNode node) {
         // The limit app should not be empty.
         String limitApp = rule.getLimitApp();
         int strategy = rule.getStrategy();
         String origin = context.getOrigin();
-
+        // 优先 origin
         if (limitApp.equals(origin) && filterOrigin(origin)) {
             if (strategy == RuleConstant.STRATEGY_DIRECT) {
                 // Matches limit origin, return origin statistic node.
                 return context.getOriginNode();
             }
-
+            // 关联节点
             return selectReferenceNode(rule, context, node);
         } else if (RuleConstant.LIMIT_APP_DEFAULT.equals(limitApp)) {
             if (strategy == RuleConstant.STRATEGY_DIRECT) {
@@ -172,7 +174,7 @@ public class FlowRuleChecker {
             return true;
         }
     }
-
+    // 集群流控支持
     private static TokenService pickClusterService() {
         if (ClusterStateManager.isClient()) {
             return TokenClientProvider.getClient();
@@ -182,7 +184,7 @@ public class FlowRuleChecker {
         }
         return null;
     }
-
+    // 支持降级到本地，负责 true
     private static boolean applyTokenResult(/*@NonNull*/ TokenResult result, FlowRule rule, Context context,
                                                          DefaultNode node,
                                                          int acquireCount, boolean prioritized) {

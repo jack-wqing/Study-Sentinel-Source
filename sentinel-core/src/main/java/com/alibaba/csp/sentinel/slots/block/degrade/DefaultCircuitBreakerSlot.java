@@ -34,6 +34,7 @@ import java.util.List;
  * @author wuwen
  * @since 2.0.0
  */
+// 断路器控制
 @Spi(order = Constants.ORDER_DEFAULT_CIRCUIT_BREAKER_SLOT)
 public class DefaultCircuitBreakerSlot extends AbstractLinkedProcessorSlot<DefaultNode> {
 
@@ -47,6 +48,7 @@ public class DefaultCircuitBreakerSlot extends AbstractLinkedProcessorSlot<Defau
 
     private void performChecking(Context context, ResourceWrapper r) throws BlockException {
         // If user has set a degrade rule for the resource, the default rule will not be activated
+        // Degrade可以处理，这这个不验证
         if (DegradeRuleManager.hasConfig(r.getName())) {
             return;
         }

@@ -27,6 +27,7 @@ import com.alibaba.csp.sentinel.slotchain.ResourceWrapper;
  * @author Eric Zhao
  * @since 0.2.0
  */
+// 异步资源的访问
 public class AsyncEntry extends CtEntry {
 
     private Context asyncContext;
@@ -42,6 +43,7 @@ public class AsyncEntry extends CtEntry {
     /**
      * Remove current entry from local context, but does not exit.
      */
+    // 异步上下问创建，将从当前上下文移除： 断开当前的链
     void cleanCurrentEntryInLocal() {
         if (context instanceof NullContext) {
             return;
@@ -72,6 +74,7 @@ public class AsyncEntry extends CtEntry {
     /**
      * The async context should not be initialized until the node for current resource has been set to current entry.
      */
+    // 生成一个异步Context 另一个线程调用
     void initAsyncContext() {
         if (asyncContext == null) {
             if (context instanceof NullContext) {

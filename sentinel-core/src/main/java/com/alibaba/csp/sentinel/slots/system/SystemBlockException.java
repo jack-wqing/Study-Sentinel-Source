@@ -20,6 +20,7 @@ import com.alibaba.csp.sentinel.slots.block.BlockException;
 /**
  * @author jialiang.linjl
  */
+// 系统保护
 public class SystemBlockException extends BlockException {
 
     private final String resourceName;

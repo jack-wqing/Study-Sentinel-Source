@@ -35,6 +35,7 @@ import com.alibaba.csp.sentinel.util.TimeUtil;
  * @author Eric Zhao
  * @since 1.4.0
  */
+// 集群流控的支持
 public final class ClusterStateManager {
 
     public static final int CLUSTER_CLIENT = 0;

@@ -49,8 +49,9 @@ import java.util.Collection;
  * Each {@link FlowRule} is mainly composed of these factors: grade, strategy, path. We
  * can combine these factors to achieve different effects.
  * </p>
- *
+ * grade（阈值类型） + strategy（流控控制策略：0=直接，1=关联， 2=链路） + ControlBehavior(控制行为：0=直接拒绝，1 = Warm Up, 2=均速排队)
  * <p>
+ * grade = thread or qps
  * The grade is defined by the {@code grade} field in {@link FlowRule}. Here, 0 for thread
  * isolation and 1 for request count shaping (QPS). Both thread count and request
  * count are collected in real runtime, and we can view these statistics by
@@ -95,8 +96,10 @@ import java.util.Collection;
  * threads. If the incoming requests is already served in a separated thread,
  * for instance, a Servlet HTTP request, it will almost double the threads count if
  * using thread pool.
+ * 线程花费太好
  *
  * <h3>Traffic Shaping</h3>
+ * 流量整形
  * <p>
  * When QPS exceeds the threshold, Sentinel will take actions to control the incoming request,
  * and is configured by {@code controlBehavior} field in flow rules.
@@ -108,6 +111,7 @@ import java.util.Collection;
  * and the FlowException is thrown
  * </p>
  *
+ * 预热
  * <li>Warmup ({@code RuleConstant.CONTROL_BEHAVIOR_WARM_UP})</li>
  * <p>
  * If the load of system has been low for a while, and a large amount of
@@ -117,6 +121,7 @@ import java.util.Collection;
  * This warmup period can be configured by setting the field {@code warmUpPeriodSec} in flow rules.
  * </p>
  *
+ * 均速
  * <li>Uniform Rate Limiting ({@code RuleConstant.CONTROL_BEHAVIOR_RATE_LIMITER})</li>
  * <p>
  * This strategy strictly controls the interval between requests.

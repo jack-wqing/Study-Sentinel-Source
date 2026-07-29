@@ -47,6 +47,7 @@ import java.util.concurrent.TimeUnit;
  * @author Eric Zhao
  * @author Weihua
  */
+// 全部的流控规则记录
 public class FlowRuleManager {
 
     private static volatile RuleManager<FlowRule> flowRules = new RuleManager<>();
@@ -73,6 +74,7 @@ public class FlowRuleManager {
      * then means the timer will not be started </li>
      * <ol></p>
      */
+    // MetricTimer
     private static void startMetricTimerListener() {
         long flushInterval = SentinelConfig.metricLogFlushIntervalSec();
         if (flushInterval <= 0) {

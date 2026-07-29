@@ -18,6 +18,7 @@ package com.alibaba.csp.sentinel.init;
 /**
  * @author Eric Zhao
  */
+// 初始化扩展
 public interface InitFunc {
 
     void init() throws Exception;

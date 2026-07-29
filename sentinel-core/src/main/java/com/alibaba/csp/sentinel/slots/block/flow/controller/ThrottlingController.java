@@ -29,6 +29,8 @@ import com.alibaba.csp.sentinel.util.TimeUtil;
  * @author jialiang.linjl
  * @since 2.0
  */
+// RateLimit 流控实现 （Throttling 节流）
+    // 通过时间排队可以通过
 public class ThrottlingController implements TrafficShapingController {
 
     // Refactored from legacy RateLimitController of Sentinel 1.x.

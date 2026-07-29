@@ -26,6 +26,7 @@ import com.alibaba.csp.sentinel.slots.statistic.data.MetricBucket;
  * @author Eric Zhao
  * @see LeapArray
  */
+// MetricBucket 作为窗口元素
 public class BucketLeapArray extends LeapArray<MetricBucket> {
 
     public BucketLeapArray(int sampleCount, int intervalInMs) {

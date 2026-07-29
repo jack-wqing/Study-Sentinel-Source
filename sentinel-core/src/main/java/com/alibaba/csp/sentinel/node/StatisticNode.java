@@ -87,6 +87,7 @@ import com.alibaba.csp.sentinel.util.function.Predicate;
  * @author qinan.qn
  * @author jialiang.linjl
  */
+// 记录秒级别，分钟级别，线程数 统计指标
 public class StatisticNode implements Node {
 
     /**
@@ -100,11 +101,13 @@ public class StatisticNode implements Node {
      * Holds statistics of the recent 60 seconds. The windowLengthInMs is deliberately set to 1000 milliseconds,
      * meaning each bucket per second, in this way we can get accurate statistics of each second.
      */
+    // 分钟级别统计
     private transient Metric rollingCounterInMinute = new ArrayMetric(60, 60 * 1000, false);
 
     /**
      * The counter for thread count.
      */
+    // 线程统计
     private LongAdder curThreadNum = new LongAdder();
 
     /**
@@ -283,9 +286,10 @@ public class StatisticNode implements Node {
     public void debug() {
         rollingCounterInSecond.debug();
     }
-
+    // OccupyTimeOut不能超过 Interval 是 均速排序的需求
     @Override
     public long tryOccupyNext(long currentTime, int acquireCount, double threshold) {
+        //1、已借用令牌和最大令牌数比较
         double maxCount = threshold * IntervalProperty.INTERVAL / 1000;
         long currentBorrow = rollingCounterInSecond.waiting();
         if (currentBorrow >= maxCount) {
@@ -293,6 +297,7 @@ public class StatisticNode implements Node {
         }
 
         int windowLength = IntervalProperty.INTERVAL / SampleCountProperty.SAMPLE_COUNT;
+        // 当前桶最早的开始时间
         long earliestTime = currentTime - currentTime % windowLength + windowLength - IntervalProperty.INTERVAL;
 
         int idx = 0;
@@ -302,8 +307,11 @@ public class StatisticNode implements Node {
          * lead more tokens be borrowed.
          */
         long currentPass = rollingCounterInSecond.pass();
+        // 逐个窗口借用
         while (earliestTime < currentTime) {
+            // 当前窗口等待的时候
             long waitInMs = idx * windowLength + windowLength - currentTime % windowLength;
+            // 指定的时间
             if (waitInMs >= OccupyTimeoutProperty.getOccupyTimeout()) {
                 break;
             }

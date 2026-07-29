@@ -28,6 +28,7 @@ import com.alibaba.csp.sentinel.spi.SpiLoader;
  *
  * @author Eric Zhao
  */
+// 初始化执行器
 public final class InitExecutor {
 
     private static AtomicBoolean initialized = new AtomicBoolean(false);
